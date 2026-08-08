@@ -1,405 +1,453 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<link href="https://fonts.googleapis.com/css?family=Noto+Sans+TC|Open+Sans&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-		integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-	<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-		integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-		crossorigin="anonymous"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
-		integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
-		crossorigin="anonymous"></script>
-	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
-		integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
-		crossorigin="anonymous"></script>
-	<script src="https://kit.fontawesome.com/68f8681dba.js" crossorigin="anonymous"></script>
-	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link rel="stylesheet" href="css/style.css">
-	<title>Bo-Han Kung 龔柏翰</title>
-	<meta name="description" content="Bo-Han Kung, 龔柏翰, NTU, 台大, 臺大">
-	<meta name="keywords" content="Bo-Han Kung, 龔柏翰, 台大, 臺大, NTU, ntu">
-	<!-- <link rel="stylesheet" href="./styles.css"> -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 
+	<title>Bo-Han Kung 龔柏翰</title>
+	<meta name="description"
+		content="Bo-Han Kung (龔柏翰) is a Ph.D. candidate at National Taiwan University working on AI security and trustworthy machine learning.">
+	<meta name="keywords" content="Bo-Han Kung, 龔柏翰, 台大, 臺大, NTU, ntu, AI security, trustworthy machine learning">
+	<meta name="author" content="Bo-Han Kung">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css">
+
+	<!-- Marks the document as scripted before first paint, so the scroll-reveal
+	     styles never hide content on browsers without JS. -->
+	<script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
 
-	<header>
+	<a class="skip-link" href="#main">Skip to content</a>
 
+	<div class="layout">
 
-		<div class='container'>
-			<nav class="navbar navbar-expand-lg navbar-light">
-				<!-- <a class="navbar-brand" href="index.html"><img src='pictures/logo.jpg' width='155'></a> -->
-				<button class="navbar-toggler" type="button" data-toggle="collapse"
-					data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-					aria-label="Toggle navigation">
-					<span class="navbar-toggler-icon"></span>
-				</button>
+		<!-- ============================== SIDEBAR ============================== -->
+		<aside class="sidebar">
+			<div class="sidebar__inner">
 
-				<div class="collapse navbar-collapse" id="navbarSupportedContent">
-					<ul class="navbar-nav mr-auto">
-						<li class="nav-item">
-							<a class="nav-link" href="#about">About</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="#education">Education</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="#publication">Publications</a>
-						</li>
-						<li class="nav-item">
-							<a class="nav-link" href="#experience">Experience</a>
-						</li>
-					</ul>
+				<!-- Square crop of pictures/kung.jpg, centred on the face. -->
+				<img class="avatar" src="pictures/kung-avatar.jpg" width="88" height="88"
+					alt="Portrait of Bo-Han Kung">
 
+				<div class="identity">
+					<h1 class="identity__name">Bo-Han Kung</h1>
+					<p class="identity__zh">龔柏翰</p>
+					<p class="identity__role">
+						Ph.D. Candidate<br>
+						NTU CSIE · AIS Lab
+					</p>
 				</div>
-			</nav>
-		</div>
-	</header>
 
-	<a id="about"></a>
-	<section id='intro'>
-		<!-- <div class='container'><center><h1>Bo-Han Kung</h1><h3>龔柏翰</h3></center></div> -->
-		<div class="container">
-			<div class='row'>
-				<div class='col-md-12 offset-md-0 text-center'>
-					<div class='row'>
-						<div class='col-md-3 text-center'>
-							<img src='./pictures/kung.jpg'>
-							<a href="mailto:d10922019@csie.ntu.edu.tw">
-								<i class="fas fa-envelope fa-fw"></i>
-								<span class="__cf_email__"
-									data-cfemail="600b01080e07200701140503084e050415">d10922019@csie.ntu.edu.tw</span>
-								<i class="fas fa-graduation-cap fa-fw"></i>
-								<a href="https://scholar.google.com.tw/citations?user=RggZ0BIAAAAJ&hl=zh-TW">
-									Google Scholar
-								</a>
-						</div>
-						<div class='col-md-8 text-left'>
-							<p>
-							<h1><a href="index.html">Bo-Han Kung</a></h1>
-							<h3>龔柏翰</h3>
-							</p>
-							<p>
-								I am a Ph.D. candidate in the Department of Computer Science and Information Engineering
-								at National Taiwan University, currently conducting research in the <a
-									href="https://ntuaislab.github.io"> Artificial Intelligence Security Lab (AIS
-									Lab)</a>
-								under Prof. <a href="https://www.csie.ntu.edu.tw/~stchen/"> Shang-Tse Chen</a>.
-							</p>
-							<p>
-								Currently, I am also a research intern at the National Institute of Informatics (NII) 
-								in Japan, under the supervision of Prof. <a href="https://www.nii.ac.jp/en/faculty/society/echizen_isao/">
-									Isao Echizen</a>.
-							</p>
-							<p>
-								Before joining AIS Lab, I worked full-time as a Research Assistant at AiiuLab,
-								Academia Sinica, under Prof. <a href="https://homepage.citi.sinica.edu.tw/pages/pullpull/index_zh.html"> Jun-Cheng Chen</a>, where I focused on improving the robustness
-								of computer vision systems.
-							</p>
-							<p>
-								My research interests have since expanded to encompass both the theoretical and applied security aspects of machine learning. 
-								I am particularly focused on AI security and Trustworthy AI, which includes AI robustness, fairness, and privacy.
-							</p>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div>
-			</div>
-			<p> </p>
-
-	</section>
-	<br>
-	<a id="education"></a>
-	<section id='education'>
-		<div class="container">
-			<font color="FF0080">
-				<h3>Education</h3>
-			</font>
-			<div class='row'>
-				<div class='col-md-12 offset-md-0 text-center'>
-					<div class='row'>
-						<div class='col-md-2 text-right'>2021 - present</div>
-						<div class='col-md-10 text-left'>
-							<strong>Ph.D. student in Computer Science and Information Engineering<br></strong>
-							<em>National Taiwan University (NTU), Taipei, Taiwan</em>
-						</div>
-					</div>
-					<br>
-					<div class='row'>
-						<div class='col-md-2 text-right'>2018 - 2020</div>
-						<div class='col-md-10 text-left'>
-							<strong>M.S. in Biomedical Electronics and Bioinformatics<br></strong>
-							<em>National Taiwan University (NTU), Taipei, Taiwan</em>
-						</div>
-					</div>
-					<br>
-					<div class='row'>
-						<div class='col-md-2 text-right'>2014 - 2018</div>
-						<div class='col-md-10 text-left'>
-							<strong>B.S. in Mechanical Engineering<br></strong>
-							<em>National Taiwan University (NTU), Taipei, Taiwan</em>
-						</div>
-					</div>
-
-				</div>
-			</div>
-		</div>
-	</section>
-	<p> </p>
-
-
-	<!-- <a id="education"></a> -->
-	<section id='publication'>
-		<div class="container">
-			<font color="FF0080">
-				<h3>Publications</h3>
-			</font>
-			<div class='row'>
-				<div class='col-md-12 offset-md-0 text-center'>
-					<div class='row'>
-						<div class='col-md-2 text-right'>ICML 2025</div>
-						<div class='col-md-10 text-left'>
-							<p><strong><a href="https://openreview.net/forum?id=S2K5MyRjrL">
-										Enhancing Certified Robustness via Block Reflector Orthogonal Layers and Logit
-										Annealing Loss</a></strong><br />
-								Bo-Han Lai*, Pin-Han Huang*, <u>Bo-Han Kung*</u> and Shang-Tse Chen<br />
-								<em>International Conference on Machine Learning (ICML) <span
-										style="color: red;">(spotlight)</span></em><br />
-						</div>
-
-						<div class='col-md-2 text-right'>AAAI 2024</div>
-						<div class='col-md-10 text-left'>
-							<p><strong><a href="https://ojs.aaai.org/index.php/AAAI/article/view/30123">
-										Towards Large Certified Radius in Randomized Smoothing Using Quasiconcave
-										Optimization</a></strong><br />
-								<u>Bo-Han Kung</u> and Shang-Tse Chen<br />
-								<em>Proceedings of the AAAI Conference on Artificial Intelligence, 2024, pp.
-									21285-21293</em><br />
-						</div>
-
-						<div class='col-md-2 text-right'>ICASSP 2022</div>
-						<div class='col-md-10 text-left'>
-							<p><strong><a href="https://ieeexplore.ieee.org/abstract/document/9747841/">
-										Clipcam: A simple baseline for zero-shot text-guided object and action
-										localization</a></strong><br />
-								Hsuan-An Hsia, Che-Hsien Lin, <u>Bo-Han Kung</u>, Jhao-Ting Chen, Daniel Stanley Tan,
-								Jun-Cheng Chen, Kai-Lung Hua<br />
-								<em>ICASSP 2022-2022 IEEE International Conference on Acoustics, Speech and Signal
-									Processing (ICASSP), pp. 4453-4457</em><br />
-						</div>
-
-						<div class='col-md-2 text-right'>ICCV 2021</div>
-						<div class='col-md-10 text-left'>
-							<p><strong><a
-										href="https://openaccess.thecvf.com/content/ICCV2021/html/Hu_Naturalistic_Physical_Adversarial_Patch_for_Object_Detectors_ICCV_2021_paper.html">
-										Naturalistic Physical Adversarial Patch for Object Detectors</a></strong><br>
-								Yu-Chih-Tuan Hu, <u>Bo-Han Kung</u>, Daniel Stanley Tan, Jun-Cheng Chen, Kai-Lung Hua,
-								and Wen-Huang Cheng<br>
-								<em>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV),
-									2021, pp. 7848-7857</em><br>
-								<span class="paper-misc">
-									<a href="https://github.com/aiiu-lab/Naturalistic-Adversarial-Patch">Github</a>
-								</span>
-							</p>
-						</div>
-
-						<div class='col-md-2 text-right'>CVPR 2021</div>
-						<div class='col-md-10 text-left'>
-							<p><strong><a
-										href="https://openaccess.thecvf.com/content/CVPR2021/html/Chen_Class-Aware_Robust_Adversarial_Training_for_Object_Detection_CVPR_2021_paper.html?ref=https://githubhelp.com">
-										Class-Aware Robust Adversarial Training for Object Detection</a></strong><br />
-								Pin-Chun Chen, <u>Bo-Han Kung</u>, and Jun-Cheng Chen<br />
-								<em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
-									(CVPR), 2021, pp. 10420-10429</em><br />
-						</div>
-
-
-						<div class='col-md-2 text-right'>ICIP 2021</div>
-						<div class='col-md-10 text-left'>
-							<p><strong><a href="https://ieeexplore.ieee.org/abstract/document/9506545">
-										Squeeze and Reconstruct: Improved Practical Adversarial Defense using Paired
-										Image Compression and Reconstruction</a></strong><br />
-								<u>Bo-Han Kung</u>, Pin-Chun Chen, Yu-Cheng Liu, and Jun-Cheng Chen<br />
-								<em>2021 IEEE International Conference on Image Processing (ICIP), 2021, pp.
-									849-853</em><br />
-						</div>
-
-
-						<div class='col-md-2 text-right'>JBHI 2020</div>
-						<div class='col-md-10 text-left'>
-							<p><strong><a href="https://ieeexplore.ieee.org/abstract/document/9246692">
-										An Efficient ECG Classification System Using Resource-Saving Architecture and
-										Random Forest</a></strong><br />
-								<u>Bo-Han Kung</u>, Po-Yuan Hu, Chiu-Chang Huang, Cheng-Che Lee, Chia-Yu Yao, and
-								Chieh-Hsiung Kuan<br />
-								<em>IEEE Journal of Biomedical and Health Informatics, vol. 25, no. 6, pp. 1904-1914,
-									June 2021</em><br />
-						</div>
-
-						<div class='col-md-2 text-right'>CLEO 2020</div>
-						<div class='col-md-10 text-left'>
-							<p><strong><a href="https://ieeexplore.ieee.org/abstract/document/9193764">
-										Baseline Correction and Denoising of Raman Spectra by Deep Residual
-										CNN</a></strong><br />
-								<u>Bo-Han Kung</u>, Chiu-Chang Huang, Po-Yuan Hu, Shao-yu Lo, Cheng-Che Lee, Chia-Yu
-								Yao, and Chieh-Hsiung Kuan<br />
-								<em>2020 Conference on Lasers and Electro-Optics (CLEO), 2020</em><br />
-						</div>
-
-						<!-- <div class='row'>
-							<div class='col-md-2 text-right'>2021 - present</div>
-							<div class='col-md-10 text-left'>
-								
-						</div>
-						<br> -->
-
-					</div>
-				</div>
-			</div>
-	</section>
-	<p> </p>
-
-
-	<!-- <a id="publication"></a> -->
-	<section id='experience'>
-		<div class="container">
-			<font color="FF0080">
-				<h3>Experience</h3>
-			</font>
-			<div class='row'>
-				<div class='col-md-12 offset-md-0 text-center'>
-					<div class='row'>
-						<div class='col-md-2 text-right'>2022.02 - 2025.06</div>
-						<div class='col-md-10 text-left'>
-							<p>Teaching Assistant, <br>Department of Computer Science and Information Engineering,
-								National Taiwan University.
-								<br>Course: Introduction to Medical Informatics
-							</p>
-						</div>
-						<!-- <br /> -->
-
-						<!-- <div class='col-md-12 offset-md-0 text-center'> -->
-						<!-- <div class='row'> -->
-						<div class='col-md-2 text-right'>2021.09 - 2022.01</div>
-						<div class='col-md-10 text-left'>
-							<p>Teaching Assistant, <br>Department of Computer Science and Information Engineering,
-								National Taiwan University.
-								<br>Course: Digital Signal Processing
-							</p>
-						</div>
-						<br>
-
-						<!-- <div class='col-md-12 offset-md-0 text-center'> -->
-						<!-- <div class='row'> -->
-						<div class='col-md-2 text-right'>2020.07 - 2021.08</div>
-						<div class='col-md-10 text-left'>
-							<p><strong>Research Assistant (Full-time, 13 months)</strong>, <br>Research Center for
-								Information Technology Innovation, Academia Sinica.
-								<br> Advised by Prof. Jun-Cheng Chen. <br>Research: Computer Vision, Neural Networks
-								Robustness.
-							</p>
-						</div>
-						<br>
-
-						<!-- <div class='col-md-12 offset-md-0 text-center'> -->
-						<!-- <div class='row'> -->
-						<div class='col-md-2 text-right'>2020.02 - 2020.06</div>
-						<div class='col-md-10 text-left'>
-							<p>Teaching Assistant, <br>Department of Electrical Engineering, National Taiwan University.
-								<br>Course: Probability and Statistics
-							</p>
-						</div>
-						<br>
-
-						<!-- <div class='col-md-12 offset-md-0 text-center'> -->
-						<!-- <div class='row'> -->
-						<div class='col-md-2 text-right'>2019.09 - 2020.01</div>
-						<div class='col-md-10 text-left'>
-							<p>Teaching Assistant, <br>Department of Electrical Engineering, National Taiwan University.
-								<br>Course: Differential Equation
-							</p>
-						</div>
-						<br>
-
-						<!-- <div class='col-md-12 offset-md-0 text-center'> -->
-						<!-- <div class='row'> -->
-						<div class='col-md-2 text-right'>2019.02 - 2019.06</div>
-						<div class='col-md-10 text-left'>
-							<p>Teaching Assistant, <br>Department of Electrical Engineering, National Taiwan University.
-								<br>Course: Electronic Circuits
-							</p>
-						</div>
-						<br>
-
-						<!-- <div class='col-md-12 offset-md-0 text-center'> -->
-						<!-- <div class='row'> -->
-						<div class='col-md-2 text-right'>2018.09 - 2019.01</div>
-						<div class='col-md-10 text-left'>
-							<p>Teaching Assistant, <br>Department of Electrical Engineering, National Taiwan University.
-								<br>Course: Differential Equation
-							</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-	<footer>
-
-		<div class="container">
-			<div class='row'>
-
-				<div class='col-md-3 text-left'>
-					<h4>Links:</h4>
+				<nav class="sidenav" aria-label="Section navigation">
 					<ul>
-						<li><a href='https://scholar.google.com.tw/citations?user=RggZ0BIAAAAJ&hl=zh-TW'>Google
-								Scholar</a></li>
-						<li><a href='https://github.com/Kungbohan?tab=repositories'>GitHub</a></li>
-						<!-- linkedin.com/in/bo-han-kung-45b0121b8 -->
-						<li><a
-								href='https://www.linkedin.com/in/bo-han-kung-45b0121b8?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B%2BNkKrsPgQ5G1o9f5tfCKFg%3D%3D'>LinkedIn</a>
-						</li>
+						<li><a href="#about">About</a></li>
+						<li><a href="#research">Research</a></li>
+						<li><a href="#news">News</a></li>
+						<li><a href="#publications">Publications</a></li>
+						<li><a href="#education">Education</a></li>
+						<li><a href="#experience">Experience</a></li>
+						<li><a href="#contact">Contact</a></li>
 					</ul>
+				</nav>
 
+				<div class="sidelinks">
+					<a href="https://scholar.google.com.tw/citations?user=RggZ0BIAAAAJ&hl=zh-TW">Google Scholar <span
+							aria-hidden="true">↗</span></a>
+					<a href="https://github.com/Kungbohan?tab=repositories">GitHub <span aria-hidden="true">↗</span></a>
+					<a
+						href="https://www.linkedin.com/in/bo-han-kung-45b0121b8">LinkedIn <span aria-hidden="true">↗</span></a>
+					<a href="mailto:d10922019@csie.ntu.edu.tw">Email <span aria-hidden="true">↗</span></a>
 				</div>
-				<div class='col-md-5 text-left'>
-					<h4>Contact:</h4>
-					<p>E-Mail: <a href='d10922019@csie.ntu.edu.tw'>d10922019@csie.ntu.edu.tw</a></p>
-					<p>Facebook: <a href='https://www.facebook.com/gong.b.han/'>龔柏翰</a></p>
-					<p>Address： <a>Room 405, CSIE building, No. 1, Sec. 4, Roosevelt Rd., Taipei 10617, Taiwan</a></p>
 
-				</div>
-
-				<div class='col-md-4 text-left'>
-					<h4>Reference:</h4>
-					<p>PhD advisor: Professor <a href='https://www.csie.ntu.edu.tw/~stchen/index.html'>Shang-Tse
-							Chen</a></p>
-					<p>RA advisor: Professor <a
-							href='https://www.citi.sinica.edu.tw/pages/pullpull/contact_en.html'>Jun-Cheng Chen</a></p>
-					<p>MS advisor: Professor <a href='https://homepage.ntust.edu.tw/chyao/'>Chia-Yu Yao</a></p>
-					<p>MS advisor: Professor <a
-							href='https://www.ee.ntu.edu.tw/profile1.php?teacher_id=901115'>Chieh-Hsiung Kuan</a></p>
-				</div>
 			</div>
-		</div>
+		</aside>
 
-	</footer>
+		<!-- ============================== MAIN ============================== -->
+		<main class="main" id="main">
 
-	<script src='js/script.js'></script>
-</body>
-</div>
-</div>
+			<!-- ---------- Hero / About ---------- -->
+			<section class="section section--hero" id="about">
+				<p class="eyebrow">Ph.D. Candidate · National Taiwan University</p>
 
-</footer>
+				<p class="hero__title">AI Security &amp;<br>Trustworthy AI</p>
 
-<script src='js/script.js'></script>
+				<div class="prose reveal">
+					<p>
+						I am a Ph.D. candidate in the Department of Computer Science and Information Engineering at
+						National Taiwan University, where I work in the
+						<a href="https://ntuaislab.github.io">Artificial Intelligence Security Lab (AIS Lab)</a>
+						under Prof. <a href="https://www.csie.ntu.edu.tw/~stchen/">Shang-Tse Chen</a>.
+					</p>
+					<p>
+						I am currently a research intern at the
+						<a href="https://www.nii.ac.jp/en/">National Institute of Informatics (NII)</a> in Japan,
+						supervised by Prof. <a href="https://www.nii.ac.jp/en/faculty/society/echizen_isao/">Isao
+							Echizen</a>.
+					</p>
+					<p>
+						Before joining AIS Lab, I was a full-time Research Assistant at AIIU Lab, Academia Sinica, under
+						Prof. <a href="https://homepage.citi.sinica.edu.tw/pages/pullpull/index_zh.html">Jun-Cheng
+							Chen</a>, where I focused on improving the robustness of computer vision systems.
+					</p>
+				</div>
+			</section>
+
+			<!-- ---------- Research ---------- -->
+			<section class="section reveal" id="research">
+				<h2 class="section__title">Research</h2>
+
+				<p class="prose prose--lead">
+					My research spans both the theoretical and applied security of machine learning. I am particularly
+					interested in AI security and Trustworthy AI — making models provably robust, fair, and
+					privacy-preserving rather than merely accurate.
+				</p>
+
+				<ul class="topics">
+					<li class="topic">
+						<span class="topic__no">01</span>
+						<div>
+							<h3 class="topic__name">Certified Robustness</h3>
+							<p class="topic__desc">Randomized smoothing, orthogonal layers, and training objectives that
+								yield provable guarantees instead of empirical ones.</p>
+						</div>
+					</li>
+					<li class="topic">
+						<span class="topic__no">02</span>
+						<div>
+							<h3 class="topic__name">Adversarial Machine Learning</h3>
+							<p class="topic__desc">Physical and digital attacks on vision systems, and robust training
+								for detection and classification.</p>
+						</div>
+					</li>
+					<li class="topic">
+						<span class="topic__no">03</span>
+						<div>
+							<h3 class="topic__name">Trustworthy AI</h3>
+							<p class="topic__desc">Fairness and privacy as first-class objectives alongside robustness.
+							</p>
+						</div>
+					</li>
+				</ul>
+			</section>
+
+			<!-- ---------- News ----------
+			     TODO 請確認以下日期。新增條目時複製一組 news__date + news__body 即可，
+			     建議固定保留最新的 4-5 則。 -->
+			<section class="section reveal" id="news">
+				<h2 class="section__title">News</h2>
+
+				<div class="news">
+					<div class="news__date">2026.03</div>
+					<div class="news__body">Started a research internship at the <strong>National Institute of
+							Informatics (NII)</strong>, Tokyo, hosted by Prof. Isao Echizen.</div>
+
+					<div class="news__date">2025.05</div>
+					<div class="news__body">“Enhancing Certified Robustness via Block Reflector Orthogonal Layers and
+						Logit Annealing Loss” is accepted to <strong>ICML 2025</strong> as a
+						<strong>spotlight</strong>.</div>
+
+					<div class="news__date">2023.12</div>
+					<div class="news__body">“Towards Large Certified Radius in Randomized Smoothing Using Quasiconcave
+						Optimization” is accepted to <strong>AAAI 2024</strong>.</div>
+				</div>
+			</section>
+
+			<!-- ---------- Publications ---------- -->
+			<section class="section" id="publications">
+				<h2 class="section__title reveal">Publications</h2>
+				<p class="section__note reveal">* denotes equal contribution.</p>
+
+				<ol class="pubs">
+
+					<li class="pub reveal">
+						<div class="pub__tags">
+							<span class="tag">ICML 2025</span>
+							<span class="tag tag--hl">Spotlight</span>
+						</div>
+						<h3 class="pub__title">
+							<a href="https://openreview.net/forum?id=S2K5MyRjrL">Enhancing Certified Robustness via
+								Block Reflector Orthogonal Layers and Logit Annealing Loss</a>
+						</h3>
+						<p class="pub__authors">Bo-Han Lai*, Pin-Han Huang*, <u>Bo-Han Kung*</u>, Shang-Tse Chen</p>
+						<p class="pub__venue">International Conference on Machine Learning (ICML), 2025</p>
+						<div class="pub__links">
+							<a href="https://openreview.net/forum?id=S2K5MyRjrL">Paper</a>
+						</div>
+					</li>
+
+					<li class="pub reveal">
+						<div class="pub__tags">
+							<span class="tag">AAAI 2024</span>
+						</div>
+						<h3 class="pub__title">
+							<a href="https://ojs.aaai.org/index.php/AAAI/article/view/30123">Towards Large Certified
+								Radius in Randomized Smoothing Using Quasiconcave Optimization</a>
+						</h3>
+						<p class="pub__authors"><u>Bo-Han Kung</u>, Shang-Tse Chen</p>
+						<p class="pub__venue">Proceedings of the AAAI Conference on Artificial Intelligence, 2024, pp.
+							21285–21293</p>
+						<div class="pub__links">
+							<a href="https://ojs.aaai.org/index.php/AAAI/article/view/30123">Paper</a>
+						</div>
+					</li>
+
+					<li class="pub reveal">
+						<div class="pub__tags">
+							<span class="tag">ICASSP 2022</span>
+						</div>
+						<h3 class="pub__title">
+							<a href="https://ieeexplore.ieee.org/abstract/document/9747841/">CLIPCAM: A Simple Baseline
+								for Zero-Shot Text-Guided Object and Action Localization</a>
+						</h3>
+						<p class="pub__authors">Hsuan-An Hsia, Che-Hsien Lin, <u>Bo-Han Kung</u>, Jhao-Ting Chen, Daniel
+							Stanley Tan, Jun-Cheng Chen, Kai-Lung Hua</p>
+						<p class="pub__venue">IEEE International Conference on Acoustics, Speech and Signal Processing
+							(ICASSP), 2022, pp. 4453–4457</p>
+						<div class="pub__links">
+							<a href="https://ieeexplore.ieee.org/abstract/document/9747841/">Paper</a>
+						</div>
+					</li>
+
+					<li class="pub reveal">
+						<div class="pub__tags">
+							<span class="tag">ICCV 2021</span>
+						</div>
+						<h3 class="pub__title">
+							<a
+								href="https://openaccess.thecvf.com/content/ICCV2021/html/Hu_Naturalistic_Physical_Adversarial_Patch_for_Object_Detectors_ICCV_2021_paper.html">Naturalistic
+								Physical Adversarial Patch for Object Detectors</a>
+						</h3>
+						<p class="pub__authors">Yu-Chih-Tuan Hu, <u>Bo-Han Kung</u>, Daniel Stanley Tan, Jun-Cheng Chen,
+							Kai-Lung Hua, Wen-Huang Cheng</p>
+						<p class="pub__venue">Proceedings of the IEEE/CVF International Conference on Computer Vision
+							(ICCV), 2021, pp. 7848–7857</p>
+						<div class="pub__links">
+							<a
+								href="https://openaccess.thecvf.com/content/ICCV2021/html/Hu_Naturalistic_Physical_Adversarial_Patch_for_Object_Detectors_ICCV_2021_paper.html">Paper</a>
+							<a href="https://github.com/aiiu-lab/Naturalistic-Adversarial-Patch">Code</a>
+						</div>
+					</li>
+
+					<li class="pub reveal">
+						<div class="pub__tags">
+							<span class="tag">CVPR 2021</span>
+						</div>
+						<h3 class="pub__title">
+							<a
+								href="https://openaccess.thecvf.com/content/CVPR2021/html/Chen_Class-Aware_Robust_Adversarial_Training_for_Object_Detection_CVPR_2021_paper.html">Class-Aware
+								Robust Adversarial Training for Object Detection</a>
+						</h3>
+						<p class="pub__authors">Pin-Chun Chen, <u>Bo-Han Kung</u>, Jun-Cheng Chen</p>
+						<p class="pub__venue">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+							Recognition (CVPR), 2021, pp. 10420–10429</p>
+						<div class="pub__links">
+							<a
+								href="https://openaccess.thecvf.com/content/CVPR2021/html/Chen_Class-Aware_Robust_Adversarial_Training_for_Object_Detection_CVPR_2021_paper.html">Paper</a>
+						</div>
+					</li>
+
+					<li class="pub reveal">
+						<div class="pub__tags">
+							<span class="tag">ICIP 2021</span>
+						</div>
+						<h3 class="pub__title">
+							<a href="https://ieeexplore.ieee.org/abstract/document/9506545">Squeeze and Reconstruct:
+								Improved Practical Adversarial Defense Using Paired Image Compression and
+								Reconstruction</a>
+						</h3>
+						<p class="pub__authors"><u>Bo-Han Kung</u>, Pin-Chun Chen, Yu-Cheng Liu, Jun-Cheng Chen</p>
+						<p class="pub__venue">IEEE International Conference on Image Processing (ICIP), 2021, pp.
+							849–853</p>
+						<div class="pub__links">
+							<a href="https://ieeexplore.ieee.org/abstract/document/9506545">Paper</a>
+						</div>
+					</li>
+
+					<li class="pub reveal">
+						<div class="pub__tags">
+							<span class="tag">JBHI 2021</span>
+							<span class="tag tag--soft">Journal</span>
+						</div>
+						<h3 class="pub__title">
+							<a href="https://ieeexplore.ieee.org/abstract/document/9246692">An Efficient ECG
+								Classification System Using Resource-Saving Architecture and Random Forest</a>
+						</h3>
+						<p class="pub__authors"><u>Bo-Han Kung</u>, Po-Yuan Hu, Chiu-Chang Huang, Cheng-Che Lee, Chia-Yu
+							Yao, Chieh-Hsiung Kuan</p>
+						<p class="pub__venue">IEEE Journal of Biomedical and Health Informatics, vol. 25, no. 6, pp.
+							1904–1914, June 2021</p>
+						<div class="pub__links">
+							<a href="https://ieeexplore.ieee.org/abstract/document/9246692">Paper</a>
+						</div>
+					</li>
+
+					<li class="pub reveal">
+						<div class="pub__tags">
+							<span class="tag">CLEO 2020</span>
+						</div>
+						<h3 class="pub__title">
+							<a href="https://ieeexplore.ieee.org/abstract/document/9193764">Baseline Correction and
+								Denoising of Raman Spectra by Deep Residual CNN</a>
+						</h3>
+						<p class="pub__authors"><u>Bo-Han Kung</u>, Chiu-Chang Huang, Po-Yuan Hu, Shao-Yu Lo, Cheng-Che
+							Lee, Chia-Yu Yao, Chieh-Hsiung Kuan</p>
+						<p class="pub__venue">Conference on Lasers and Electro-Optics (CLEO), 2020</p>
+						<div class="pub__links">
+							<a href="https://ieeexplore.ieee.org/abstract/document/9193764">Paper</a>
+						</div>
+					</li>
+
+				</ol>
+			</section>
+
+			<!-- ---------- Education ---------- -->
+			<section class="section" id="education">
+				<h2 class="section__title reveal">Education</h2>
+
+				<ul class="timeline">
+					<li class="entry reveal">
+						<div class="entry__when">2021 — present</div>
+						<div class="entry__what">
+							<h3 class="entry__title">Ph.D. student in Computer Science and Information Engineering</h3>
+							<p class="entry__org">National Taiwan University (NTU), Taipei, Taiwan</p>
+						</div>
+					</li>
+					<li class="entry reveal">
+						<div class="entry__when">2018 — 2020</div>
+						<div class="entry__what">
+							<h3 class="entry__title">M.S. in Biomedical Electronics and Bioinformatics</h3>
+							<p class="entry__org">National Taiwan University (NTU), Taipei, Taiwan</p>
+						</div>
+					</li>
+					<li class="entry reveal">
+						<div class="entry__when">2014 — 2018</div>
+						<div class="entry__what">
+							<h3 class="entry__title">B.S. in Mechanical Engineering</h3>
+							<p class="entry__org">National Taiwan University (NTU), Taipei, Taiwan</p>
+						</div>
+					</li>
+				</ul>
+			</section>
+
+			<!-- ---------- Experience ---------- -->
+			<section class="section" id="experience">
+				<h2 class="section__title reveal">Experience</h2>
+
+				<ul class="timeline">
+					<li class="entry reveal">
+						<div class="entry__when">2022.02 — 2025.06</div>
+						<div class="entry__what">
+							<h3 class="entry__title">Teaching Assistant</h3>
+							<p class="entry__org">Department of Computer Science and Information Engineering, National
+								Taiwan University</p>
+							<p class="entry__desc">Course: Introduction to Medical Informatics</p>
+						</div>
+					</li>
+					<li class="entry reveal">
+						<div class="entry__when">2021.09 — 2022.01</div>
+						<div class="entry__what">
+							<h3 class="entry__title">Teaching Assistant</h3>
+							<p class="entry__org">Department of Computer Science and Information Engineering, National
+								Taiwan University</p>
+							<p class="entry__desc">Course: Digital Signal Processing</p>
+						</div>
+					</li>
+					<li class="entry reveal">
+						<div class="entry__when">2020.07 — 2021.08</div>
+						<div class="entry__what">
+							<h3 class="entry__title">Research Assistant <span class="entry__badge">Full-time · 13
+									months</span></h3>
+							<p class="entry__org">Research Center for Information Technology Innovation, Academia Sinica
+							</p>
+							<p class="entry__desc">Advised by Prof. Jun-Cheng Chen. Research: computer vision, neural
+								network robustness.</p>
+						</div>
+					</li>
+					<li class="entry reveal">
+						<div class="entry__when">2020.02 — 2020.06</div>
+						<div class="entry__what">
+							<h3 class="entry__title">Teaching Assistant</h3>
+							<p class="entry__org">Department of Electrical Engineering, National Taiwan University</p>
+							<p class="entry__desc">Course: Probability and Statistics</p>
+						</div>
+					</li>
+					<li class="entry reveal">
+						<div class="entry__when">2019.09 — 2020.01</div>
+						<div class="entry__what">
+							<h3 class="entry__title">Teaching Assistant</h3>
+							<p class="entry__org">Department of Electrical Engineering, National Taiwan University</p>
+							<p class="entry__desc">Course: Differential Equations</p>
+						</div>
+					</li>
+					<li class="entry reveal">
+						<div class="entry__when">2019.02 — 2019.06</div>
+						<div class="entry__what">
+							<h3 class="entry__title">Teaching Assistant</h3>
+							<p class="entry__org">Department of Electrical Engineering, National Taiwan University</p>
+							<p class="entry__desc">Course: Electronic Circuits</p>
+						</div>
+					</li>
+					<li class="entry reveal">
+						<div class="entry__when">2018.09 — 2019.01</div>
+						<div class="entry__what">
+							<h3 class="entry__title">Teaching Assistant</h3>
+							<p class="entry__org">Department of Electrical Engineering, National Taiwan University</p>
+							<p class="entry__desc">Course: Differential Equations</p>
+						</div>
+					</li>
+				</ul>
+			</section>
+
+			<!-- ---------- Contact / Footer ---------- -->
+			<footer class="section site-footer" id="contact">
+				<h2 class="section__title reveal">Contact</h2>
+
+				<div class="footer-grid reveal">
+					<div class="footer-col">
+						<h3 class="footer-col__title">Reach me</h3>
+						<p><a href="mailto:d10922019@csie.ntu.edu.tw">d10922019@csie.ntu.edu.tw</a></p>
+						<p><a href="https://www.facebook.com/gong.b.han/">Facebook</a></p>
+						<p class="footer-addr">Room 405, CSIE Building<br>No. 1, Sec. 4, Roosevelt Rd.<br>Taipei 10617,
+							Taiwan</p>
+					</div>
+
+					<div class="footer-col">
+						<h3 class="footer-col__title">Elsewhere</h3>
+						<p><a href="https://scholar.google.com.tw/citations?user=RggZ0BIAAAAJ&hl=zh-TW">Google
+								Scholar</a></p>
+						<p><a href="https://github.com/Kungbohan?tab=repositories">GitHub</a></p>
+						<p><a href="https://www.linkedin.com/in/bo-han-kung-45b0121b8">LinkedIn</a></p>
+					</div>
+
+					<div class="footer-col">
+						<h3 class="footer-col__title">Advisors</h3>
+						<p><span class="footer-label">Ph.D.</span> <a
+								href="https://www.csie.ntu.edu.tw/~stchen/index.html">Shang-Tse Chen</a></p>
+						<p><span class="footer-label">R.A.</span> <a
+								href="https://www.citi.sinica.edu.tw/pages/pullpull/contact_en.html">Jun-Cheng Chen</a>
+						</p>
+						<p><span class="footer-label">M.S.</span> <a href="https://homepage.ntust.edu.tw/chyao/">Chia-Yu
+								Yao</a></p>
+						<p><span class="footer-label">M.S.</span> <a
+								href="https://www.ee.ntu.edu.tw/profile1.php?teacher_id=901115">Chieh-Hsiung Kuan</a></p>
+					</div>
+				</div>
+
+				<p class="colophon reveal">© Bo-Han Kung 龔柏翰 · National Taiwan University</p>
+			</footer>
+
+		</main>
+	</div>
+
+	<script src="js/script.js"></script>
 </body>
 
 </html>
