@@ -1,324 +1,1030 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>選你的 5 款伴手禮</title>
-<meta name="description" content="從日本帶回的 9 款伴手禮，選你最想要的 5 款，用 LINE 傳給我。">
-<meta property="og:title" content="選你的 5 款伴手禮">
-<meta property="og:description" content="從日本帶回的 9 款伴手禮，選你最想要的 5 款，用 LINE 傳給我。">
-<meta property="og:type" content="website">
-<meta property="og:image" content="thumb.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-/* VOICE: a warm note from a friend just back from a trip
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>選你的 5 款伴手禮</title>
+  <meta name="description" content="從日本帶回的 9 款伴手禮，選你最想要的 5 款，用 LINE 傳給我。">
+  <meta property="og:title" content="選你的 5 款伴手禮">
+  <meta property="og:description" content="從日本帶回的 9 款伴手禮，選你最想要的 5 款，用 LINE 傳給我。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="thumb.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* VOICE: a warm note from a friend just back from a trip
    IDEA: a Japanese stamp card — each pick gets a red hanko stamp numbered 1–5
    PICTURE: the real gift boxes, photographed, laid out as a tappable shelf
    COLOUR and TYPE: white ground, vermilion stamp red, warm ink; Noto Sans TC 900 / 400
    LAYOUT: red title band, name field, box grid, fixed tray with five slots and Send */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16110f);--card:light-dark(#fff,#211a17);--ink:light-dark(#221a16,#f3ebe4);--mute:light-dark(#6f625a,#b3a59b);--line:light-dark(#eadfd6,#3a2f2a);--red:light-dark(#c8352b,#ec5d4f);--redbg:light-dark(#fbe9e6,#3a1d19);--band:light-dark(#c8352b,#7a2119);--soft:light-dark(#faf5f1,#1d1714)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;padding-bottom:96px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px)}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fff, #16110f);
+      --card: light-dark(#fff, #211a17);
+      --ink: light-dark(#221a16, #f3ebe4);
+      --mute: light-dark(#6f625a, #b3a59b);
+      --line: light-dark(#eadfd6, #3a2f2a);
+      --red: light-dark(#c8352b, #ec5d4f);
+      --redbg: light-dark(#fbe9e6, #3a1d19);
+      --band: light-dark(#c8352b, #7a2119);
+      --soft: light-dark(#faf5f1, #1d1714)
+    }
+
+    :root[data-theme=light] {
+      color-scheme: light
+    }
+
+    :root[data-theme=dark] {
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      overflow-x: clip;
+      padding-bottom: 96px
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 max(4vw, 14px)
+    }
+
+    button {
+      font: inherit;
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 2px
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<style>
-.hd{background:var(--band);color:#fff;position:relative;overflow:hidden}
-.hd .wrap{padding-top:clamp(22px,4vw,44px);padding-bottom:clamp(22px,4vw,40px);position:relative}
-.hd h1{font-weight:900;font-size:clamp(28px,5.4vw,44px);line-height:1.12;margin:0 0 12px;text-wrap:balance;max-width:15em;position:relative}
-.hd p{margin:0;max-width:38em;font-size:16px;opacity:.95;position:relative}
-.hd p+p{margin-top:10px}
-.hd p b{font-weight:700;background:rgb(255 255 255/.18);padding:0 4px;border-radius:4px}
-.hanko{position:absolute;right:max(4vw,14px);top:18px;width:86px;height:86px;border:3px solid rgb(255 255 255/.55);border-radius:50%;display:grid;place-items:center;transform:rotate(-14deg);font-weight:900;font-size:40px;color:rgb(255 255 255/.55);pointer-events:none}
-@media(min-width:700px){.hd h1{padding-right:110px}}
-@media(max-width:699px){.hanko{display:none}}
-#tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
-#tabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgb(255 255 255/.6);background:transparent;color:#fff;font-weight:500;cursor:pointer}
-#tabs button[aria-selected=true]{background:#fff;color:var(--band);border-color:#fff}
-#tabs small{display:block;width:100%;font-size:13px;opacity:.85}
-</style>
-<header class="hd"><div class="wrap">
-  <nav id="tabs" hidden role="tablist">
-    <button type="button" role="tab" data-v="pick" aria-selected="true">選零食頁</button>
-    <button type="button" role="tab" data-v="res" aria-selected="false">整理結果</button>
-    <small>你貼上的訊息只存在你自己的瀏覽器裡，朋友就算打開這頁也看不到。</small>
-  </nav>
-  <span class="hanko" aria-hidden="true">選</span>
-  <h1>選你最想要的 5 款伴手禮</h1>
-  <p>我從日本帶回 9 款伴手禮，為了避免上次的哥本哈根軟糖跟溫哥華餅乾事件，這次不再一人一盒，而是每人都可以拿到多項！我們需要分散拿到雷貨的風險。</p>
-  <p>每個人可以選 5 款。<b>點選的順序就是你的優先順序</b>，第 1 個是最想要的。選好後用 LINE 或是文字訊息傳給我就完成了。熱門的不一定人人都拿得到喔！</p>
-  <p>另外，我自己也不知道盒內容物是什麼，但大部分都有試吃過，大家就當盲盒吧。</p>
-  <p>ps: 仙台的土產不小心在東京就發完了qq 所以這裡基本上都是東京買的</p>
-</div></header>
+  <style>
+    .hd {
+      background: var(--band);
+      color: #fff;
+      position: relative;
+      overflow: hidden
+    }
 
-<style>
-.sec{padding:22px 0 8px}
-.lab{display:block;font-weight:700;margin-bottom:6px}
-.in{width:100%;max-width:420px;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-textarea.in{max-width:none;min-height:80px;resize:vertical}
-.in.bad{border-color:var(--red);background:var(--redbg)}
-.err{color:var(--red);font-size:14px;margin:6px 0 0}
-.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
-</style>
-<main id="pickView">
-<div class="wrap">
-  <section class="sec">
-    <label class="lab" for="nm">你的名字</label>
-    <input id="nm" class="in" maxlength="30" autocomplete="name" placeholder="讓我知道是誰選的">
-    <p id="nmErr" class="err" hidden>請先填名字，我才知道要分給誰</p>
-  </section>
+    .hd .wrap {
+      padding-top: clamp(22px, 4vw, 44px);
+      padding-bottom: clamp(22px, 4vw, 40px);
+      position: relative
+    }
 
-<style>
-.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 12px}
-.ghead h2{font-size:20px;margin:0;font-weight:900}
-.ghead span{color:var(--mute);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:660px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
-.card{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:0;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s,opacity .15s;-webkit-tap-highlight-color:transparent}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgb(60 30 10/.10)}
-.card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;background:var(--soft)}
-.card[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
-.card.off{opacity:.45}
-.tx{display:flex;flex-direction:column;gap:2px;padding:10px 12px 14px}
-.br{font-size:13px;color:var(--mute);letter-spacing:.02em;overflow-wrap:anywhere}
-.nm{font-weight:700;font-size:17px;line-height:1.35}
-.ds{font-size:14px;color:var(--mute);line-height:1.5}
-.tg{align-self:flex-start;margin-top:6px;font-size:13px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-.stamp{position:absolute;top:10px;right:10px;width:58px;height:58px;border-radius:50%;border:3px solid var(--red);color:var(--red);background:color-mix(in srgb,var(--card) 86%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transform:rotate(-12deg) scale(.3);opacity:0;transition:transform .22s cubic-bezier(.3,1.6,.5,1),opacity .15s;pointer-events:none}
-.stamp b{font-size:26px;font-weight:900}.stamp small{font-size:11px;font-weight:700;margin-top:2px}
-.card[aria-pressed=true] .stamp{opacity:1;transform:rotate(-12deg) scale(1)}
-.shake{animation:sh .35s}
-@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media(max-width:420px){.tx{padding:8px 10px 12px}.nm{font-size:16px}.stamp{width:50px;height:50px}.stamp b{font-size:22px}}
-</style>
-  <div class="ghead"><h2>9 款伴手禮</h2><span>再點一次可以取消</span></div>
-  <div id="grid" class="grid"></div>
+    .hd h1 {
+      font-weight: 900;
+      font-size: clamp(28px, 5.4vw, 44px);
+      line-height: 1.12;
+      margin: 0 0 12px;
+      text-wrap: balance;
+      max-width: 15em;
+      position: relative
+    }
 
-  <section class="sec">
-    <label class="lab" for="note">想說的話（選填）</label>
-    <textarea id="note" class="in" maxlength="200" placeholder="例如：不吃牛、選不到也沒關係、可以跟誰換…"></textarea>
-    <p class="hint">之後想改，重新選一次再傳給我就好，我以最後一次為準。</p>
-  </section>
-</div>
-</main>
+    .hd p {
+      margin: 0;
+      max-width: 38em;
+      font-size: 16px;
+      opacity: .95;
+      position: relative
+    }
 
-<style>
-.tray{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgb(40 20 10/.08);padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom))}
-.tray .in2{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.slots{display:flex;gap:6px}
-.slot{position:relative;width:46px;height:46px;border-radius:10px;border:1.5px dashed var(--line);background:var(--soft);padding:0;overflow:hidden;display:block}
-button.slot{border:2px solid var(--red);cursor:pointer}
-.slot img{width:100%;height:100%;object-fit:cover;display:block}
-.slot b{position:absolute;left:0;top:0;min-width:18px;height:18px;border-radius:0 0 8px 0;font-size:12px;line-height:18px;text-align:center;color:var(--mute)}
-button.slot b{background:var(--red);color:#fff}
-.send{flex:none;min-height:48px;min-width:104px;padding:0 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
-.send:disabled{background:var(--line);color:var(--mute);cursor:default}
-@media(max-width:400px){.slot{width:38px;height:38px}.slots{gap:5px}.send{min-width:92px;padding:0 14px}}
-</style>
-<div class="tray" id="tray"><div class="in2">
-  <div class="slots" id="slots" aria-label="已選的伴手禮，點一下可移除"></div>
-  <button type="button" class="send" id="send" disabled>已選 0/5</button>
-</div></div>
+    .hd p+p {
+      margin-top: 10px
+    }
 
-<style>
-.done{padding:34px 0 40px;max-width:560px}
-.done h2{font-size:clamp(26px,4.6vw,36px);font-weight:900;margin:0 0 6px;line-height:1.15}
-.done p{color:var(--mute);margin:0 0 18px}
-.olist{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
-.olist li{display:flex;align-items:center;gap:12px;padding:8px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
-.olist img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}
-.olist .k{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--red);color:var(--red);font-weight:900;display:grid;place-items:center;transform:rotate(-10deg)}
-.btn{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:700;cursor:pointer}
-.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
-.btns{display:flex;gap:8px;flex-wrap:wrap}
-</style>
-<section id="doneView" class="wrap" hidden><div class="done">
-  <h2>謝謝你！</h2>
-  <p id="doneSub">訊息送出後我就會收到，我會盡量照你的順序分配。</p>
-  <ol class="olist" id="doneList"></ol>
-  <p>如果 LINE 沒有打開，或還沒選聊天室送出，按「再傳一次」就好。</p>
-  <div class="btns"><button type="button" class="btn pri" id="resend">再傳一次</button><button type="button" class="btn" id="edit">修改選擇</button></div>
-</div></section>
+    .hd p b {
+      font-weight: 700;
+      background: rgb(255 255 255/.18);
+      padding: 0 4px;
+      border-radius: 4px
+    }
 
-<style>
-.res{padding:24px 0 40px}
-.res h2{font-size:22px;font-weight:900;margin:0 0 4px}
-.res .sum{color:var(--mute);margin:0 0 12px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
-.tally{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:8px}
-.tally li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:var(--soft)}
-.tally img{width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none}
-.tn{flex:1;display:flex;flex-direction:column;gap:4px}
-.tn small{color:var(--mute);font-size:13px}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:99px}
-.num{flex:none;font-weight:900;font-size:18px;white-space:nowrap;text-align:right;min-width:3.2em}
-.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.people>li{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
-.people>li>b{display:block;font-size:17px;margin-bottom:6px;overflow-wrap:anywhere}
-.people ol{margin:0;padding-left:1.4em;font-size:15px}
-.nt{margin:8px 0 0;padding:6px 10px;border-radius:8px;background:var(--soft);font-size:14px;overflow-wrap:anywhere}
-.cbox{width:100%;min-height:160px;font-size:14px;line-height:1.5;font-family:inherit}
-.cbox.out{min-height:120px;font:13px/1.5 ui-monospace,monospace;margin:0 0 16px}
-.empty{color:var(--mute);padding:20px;border:1.5px dashed var(--line);border-radius:14px;text-align:center}
-</style>
-<section id="resView" class="wrap" hidden><div class="res">
-  <h2>整理大家的選擇</h2>
-  <p class="sum">把朋友用 LINE 傳來的訊息全部複製，貼在下面。可以一次貼很多則，也可以直接貼匯出的聊天紀錄；同一個名字傳兩次，以最後一則為準。</p>
-  <label class="lab" for="paste">貼上 LINE 訊息</label>
-  <textarea id="paste" class="in cbox" placeholder="【伴手禮選擇】&#10;名字：…&#10;1. …"></textarea>
-  <p class="sum" id="resSum" style="margin-top:10px">還沒有貼上任何訊息。</p>
-  <div class="tools"><button type="button" class="btn pri" id="copy">複製成表格</button><button type="button" class="btn" id="clear">清空</button></div>
-  <textarea id="copyBox" class="in cbox out" readonly hidden aria-label="結果文字，可手動複製"></textarea>
-  <h3>每款被選幾次</h3>
-  <ul class="tally" id="tally"></ul>
-  <h3>每個人的選擇</h3>
-  <ul class="people" id="people"></ul>
-</div></section>
+    .hanko {
+      position: absolute;
+      right: max(4vw, 14px);
+      top: 18px;
+      width: 86px;
+      height: 86px;
+      border: 3px solid rgb(255 255 255/.55);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transform: rotate(-14deg);
+      font-weight: 900;
+      font-size: 40px;
+      color: rgb(255 255 255/.55);
+      pointer-events: none
+    }
 
-<style>
-.fb{position:fixed;inset:0;z-index:9;background:rgb(20 10 5/.45);display:grid;place-items:end center;padding:12px}
-.fb .box{width:100%;max-width:480px;background:var(--card);border-radius:18px;padding:20px;max-height:90vh;overflow:auto}
-.fb h3{margin:0 0 6px;font-size:20px;font-weight:900}
-.fb p{margin:0 0 12px;color:var(--mute);font-size:15px}
-.fb pre{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.6;margin:0 0 14px;user-select:all}
-.line{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
-.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:10;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;width:max-content;max-width:min(92vw,420px);text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
-</style>
-<div class="fb" id="fb" hidden role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="box">
-  <h3 id="fbT">最後一步：傳給我</h3>
-  <p>按綠色按鈕用 LINE 傳，或按「複製文字」貼到簡訊傳給我。</p>
-  <pre id="fbText"></pre>
-  <div class="btns">
-    <a class="line" id="fbLine" href="https://line.me/R/share" target="_blank" rel="noopener">用 LINE 傳給我</a>
-    <button type="button" class="btn" id="fbCopy">複製文字</button>
-    <button type="button" class="btn" id="fbClose">返回修改</button>
+    @media(min-width:700px) {
+      .hd h1 {
+        padding-right: 110px
+      }
+    }
+
+    @media(max-width:699px) {
+      .hanko {
+        display: none
+      }
+    }
+
+    #tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap
+    }
+
+    #tabs button {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgb(255 255 255/.6);
+      background: transparent;
+      color: #fff;
+      font-weight: 500;
+      cursor: pointer
+    }
+
+    #tabs button[aria-selected=true] {
+      background: #fff;
+      color: var(--band);
+      border-color: #fff
+    }
+
+    #tabs small {
+      display: block;
+      width: 100%;
+      font-size: 13px;
+      opacity: .85
+    }
+  </style>
+  <header class="hd">
+    <div class="wrap">
+      <nav id="tabs" hidden role="tablist">
+        <button type="button" role="tab" data-v="pick" aria-selected="true">選零食頁</button>
+        <button type="button" role="tab" data-v="res" aria-selected="false">整理結果</button>
+        <small>你貼上的訊息只存在你自己的瀏覽器裡，朋友就算打開這頁也看不到。</small>
+      </nav>
+      <span class="hanko" aria-hidden="true">選</span>
+      <h1>選你最想要的 5 款伴手禮</h1>
+      <p>我從日本帶回多款伴手禮，為了避免上次的哥本哈根軟糖跟溫哥華餅乾事件🥲，這次不再一人一盒，而是每人都可以拿到多項！這樣可以分散拿到雷貨的風險。</p>
+      <p>每個人可以選 5 款。<b>點選的順序就是你的優先順序</b>，第 1 個是最想要的。選好後用 LINE 或是文字訊息傳給我就完成了。不一定人人都拿得到想要的。</p>
+      <p>另外，我自己也不知道盒內容物是什麼，但大部分都有試吃過，大家可以當盲盒來開。</p>
+      <p>ps: 仙台的土產不小心在東京就發完了😵‍💫 所以這裡基本上都是東京買的</p>
+    </div>
+  </header>
+
+  <style>
+    .sec {
+      padding: 22px 0 8px
+    }
+
+    .lab {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px
+    }
+
+    .in {
+      width: 100%;
+      max-width: 420px;
+      min-height: 48px;
+      font: inherit;
+      font-size: 16px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink)
+    }
+
+    textarea.in {
+      max-width: none;
+      min-height: 80px;
+      resize: vertical
+    }
+
+    .in.bad {
+      border-color: var(--red);
+      background: var(--redbg)
+    }
+
+    .err {
+      color: var(--red);
+      font-size: 14px;
+      margin: 6px 0 0
+    }
+
+    .hint {
+      color: var(--mute);
+      font-size: 14px;
+      margin: 8px 0 0
+    }
+  </style>
+  <main id="pickView">
+    <div class="wrap">
+      <section class="sec">
+        <label class="lab" for="nm">你的名字</label>
+        <input id="nm" class="in" maxlength="30" autocomplete="name" placeholder="讓我知道是誰選的">
+        <p id="nmErr" class="err" hidden>請先填名字</p>
+      </section>
+
+      <style>
+        .ghead {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+          gap: 10px;
+          flex-wrap: wrap;
+          margin: 14px 0 12px
+        }
+
+        .ghead h2 {
+          font-size: 20px;
+          margin: 0;
+          font-weight: 900
+        }
+
+        .ghead span {
+          color: var(--mute);
+          font-size: 14px
+        }
+
+        .grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px
+        }
+
+        @media(min-width:660px) {
+          .grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px
+          }
+        }
+
+        .card {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+          background: var(--card);
+          border: 1.5px solid var(--line);
+          border-radius: 16px;
+          padding: 0;
+          overflow: hidden;
+          cursor: pointer;
+          transition: transform .15s, box-shadow .15s, border-color .15s, opacity .15s;
+          -webkit-tap-highlight-color: transparent
+        }
+
+        .card:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 22px rgb(60 30 10/.10)
+        }
+
+        .card img {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 1;
+          object-fit: cover;
+          display: block;
+          background: var(--soft)
+        }
+
+        .card[aria-pressed=true] {
+          border-color: var(--red);
+          box-shadow: 0 0 0 2px var(--red)
+        }
+
+        .card.off {
+          opacity: .45
+        }
+
+        .tx {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          padding: 10px 12px 14px
+        }
+
+        .br {
+          font-size: 13px;
+          color: var(--mute);
+          letter-spacing: .02em;
+          overflow-wrap: anywhere
+        }
+
+        .nm {
+          font-weight: 700;
+          font-size: 17px;
+          line-height: 1.35
+        }
+
+        .ds {
+          font-size: 14px;
+          color: var(--mute);
+          line-height: 1.5
+        }
+
+        .tg {
+          align-self: flex-start;
+          margin-top: 6px;
+          font-size: 13px;
+          padding: 1px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--line);
+          color: var(--mute)
+        }
+
+        .stamp {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          width: 58px;
+          height: 58px;
+          border-radius: 50%;
+          border: 3px solid var(--red);
+          color: var(--red);
+          background: color-mix(in srgb, var(--card) 86%, transparent);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          line-height: 1;
+          transform: rotate(-12deg) scale(.3);
+          opacity: 0;
+          transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), opacity .15s;
+          pointer-events: none
+        }
+
+        .stamp b {
+          font-size: 26px;
+          font-weight: 900
+        }
+
+        .stamp small {
+          font-size: 11px;
+          font-weight: 700;
+          margin-top: 2px
+        }
+
+        .card[aria-pressed=true] .stamp {
+          opacity: 1;
+          transform: rotate(-12deg) scale(1)
+        }
+
+        .shake {
+          animation: sh .35s
+        }
+
+        @keyframes sh {
+          25% {
+            transform: translateX(-5px)
+          }
+
+          75% {
+            transform: translateX(5px)
+          }
+        }
+
+        @media(max-width:420px) {
+          .tx {
+            padding: 8px 10px 12px
+          }
+
+          .nm {
+            font-size: 16px
+          }
+
+          .stamp {
+            width: 50px;
+            height: 50px
+          }
+
+          .stamp b {
+            font-size: 22px
+          }
+        }
+      </style>
+      <div class="ghead">
+        <h2>9 款伴手禮</h2><span>再點一次可以取消</span>
+      </div>
+      <div id="grid" class="grid"></div>
+
+      <section class="sec">
+        <label class="lab" for="note">想說的話（選填）</label>
+        <textarea id="note" class="in" maxlength="200" placeholder="例如：不吃牛"></textarea>
+        <p class="hint">之後想改，重新選一次再傳給我就好，我以最後一次為準。</p>
+      </section>
+    </div>
+  </main>
+
+  <style>
+    .tray {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 20px rgb(40 20 10/.08);
+      padding: 10px max(4vw, 12px) calc(10px + env(safe-area-inset-bottom))
+    }
+
+    .tray .in2 {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px
+    }
+
+    .slots {
+      display: flex;
+      gap: 6px
+    }
+
+    .slot {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--line);
+      background: var(--soft);
+      padding: 0;
+      overflow: hidden;
+      display: block
+    }
+
+    button.slot {
+      border: 2px solid var(--red);
+      cursor: pointer
+    }
+
+    .slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .slot b {
+      position: absolute;
+      left: 0;
+      top: 0;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 0 0 8px 0;
+      font-size: 12px;
+      line-height: 18px;
+      text-align: center;
+      color: var(--mute)
+    }
+
+    button.slot b {
+      background: var(--red);
+      color: #fff
+    }
+
+    .send {
+      flex: none;
+      min-height: 48px;
+      min-width: 104px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer
+    }
+
+    .send:disabled {
+      background: var(--line);
+      color: var(--mute);
+      cursor: default
+    }
+
+    @media(max-width:400px) {
+      .slot {
+        width: 38px;
+        height: 38px
+      }
+
+      .slots {
+        gap: 5px
+      }
+
+      .send {
+        min-width: 92px;
+        padding: 0 14px
+      }
+    }
+  </style>
+  <div class="tray" id="tray">
+    <div class="in2">
+      <div class="slots" id="slots" aria-label="已選的伴手禮，點一下可移除"></div>
+      <button type="button" class="send" id="send" disabled>已選 0/5</button>
+    </div>
   </div>
-</div></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-{
-const ITEMS=[
- {id:'brulee_tokyo',brand:'BRULEE MERIZE',name:'布蕾塔（原味）',desc:'表面炙燒成脆糖，裡面是香草卡士達和焦糖醬，東京車站的人氣王。',tag:'西點'},
- {id:'brulee_choco',brand:'BRULEE MERIZE',name:'布蕾塔（巧克力）',desc:'同一家的巧克力版本，巧克力塔皮配巧克力內餡，表面一樣炙燒。',tag:'西點'},
- {id:'nyc',brand:'NEWYORK PERFECT CHEESE',name:'NY 起司奶油捲',desc:'酥脆的貓舌餅捲著起司奶油，東京排隊名店。',tag:'西點'},
- {id:'pista',brand:'PISTA & TOKYO',name:'開心果甜點',desc:'東京車站的開心果甜點專賣店，開心果味很濃。',tag:'西點'},
- {id:'rosier',brand:'TOKYO ROSIER SABLÉ',name:'玫瑰酥餅（藍莓）',desc:'紫色玫瑰造型的藍莓酥餅，口感酥鬆。',tag:'西點'},
- {id:'langue',brand:'CHEESE GARDEN',name:'開心果起司貓舌餅',desc:'那須高原的起司甜點名店，薄脆貓舌餅，開心果口味。',tag:'西點'},
- {id:'zunda',brand:'ずんだのクリーム大福',name:'毛豆奶油大福',desc:'仙台名物毛豆泥加上鮮奶油，包在軟 Q 的麻糬裡。',tag:'和菓子'},
- {id:'tsuki',brand:'東京銘菓 月物語',name:'月物語・栗',desc:'栗子口味的日式和菓子。',tag:'和菓子'},
- {id:'gyutan',brand:'味の牛たん 喜助 監修',name:'牛舌風味蝴蝶餅棒',desc:'仙台牛舌名店監修，鹹香酥脆，這批裡唯一的鹹點。',tag:'鹹點'}
-];
-const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
-const MAX=5,KEY='omiyage-pick-v1',PKEY='omiyage-paste-v1',HEAD='【伴手禮選擇】';
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const grid=$('#grid'),nm=$('#nm'),note=$('#note'),send=$('#send'),slots=$('#slots'),paste=$('#paste');
-let sel=[],rows=[];
+  <style>
+    .done {
+      padding: 34px 0 40px;
+      max-width: 560px
+    }
 
-grid.innerHTML=ITEMS.map(i=>`<button type="button" class="card" data-id="${i.id}" aria-pressed="false">
+    .done h2 {
+      font-size: clamp(26px, 4.6vw, 36px);
+      font-weight: 900;
+      margin: 0 0 6px;
+      line-height: 1.15
+    }
+
+    .done p {
+      color: var(--mute);
+      margin: 0 0 18px
+    }
+
+    .olist {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: grid;
+      gap: 10px
+    }
+
+    .olist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background: var(--card)
+    }
+
+    .olist img {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex: none
+    }
+
+    .olist .k {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--red);
+      color: var(--red);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      transform: rotate(-10deg)
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .btn.pri {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff
+    }
+
+    .btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+  </style>
+  <section id="doneView" class="wrap" hidden>
+    <div class="done">
+      <h2>謝謝你！</h2>
+      <p id="doneSub">訊息送出後我就會收到，我會盡量分配。</p>
+      <ol class="olist" id="doneList"></ol>
+      <p>如果 LINE 沒有打開，或還沒選聊天室送出，按「再傳一次」就好。</p>
+      <div class="btns"><button type="button" class="btn pri" id="resend">再傳一次</button><button type="button" class="btn"
+          id="edit">修改選擇</button></div>
+    </div>
+  </section>
+
+  <style>
+    .res {
+      padding: 24px 0 40px
+    }
+
+    .res h2 {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 0 0 4px
+    }
+
+    .res .sum {
+      color: var(--mute);
+      margin: 0 0 12px
+    }
+
+    .tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0 22px
+    }
+
+    .tally {
+      list-style: none;
+      margin: 0 0 30px;
+      padding: 0;
+      display: grid;
+      gap: 8px
+    }
+
+    .tally li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--soft)
+    }
+
+    .tally img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex: none
+    }
+
+    .tn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .tn small {
+      color: var(--mute);
+      font-size: 13px
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--red);
+      border-radius: 99px
+    }
+
+    .num {
+      flex: none;
+      font-weight: 900;
+      font-size: 18px;
+      white-space: nowrap;
+      text-align: right;
+      min-width: 3.2em
+    }
+
+    .people {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: 12px
+    }
+
+    .people>li {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--card)
+    }
+
+    .people>li>b {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 6px;
+      overflow-wrap: anywhere
+    }
+
+    .people ol {
+      margin: 0;
+      padding-left: 1.4em;
+      font-size: 15px
+    }
+
+    .nt {
+      margin: 8px 0 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--soft);
+      font-size: 14px;
+      overflow-wrap: anywhere
+    }
+
+    .cbox {
+      width: 100%;
+      min-height: 160px;
+      font-size: 14px;
+      line-height: 1.5;
+      font-family: inherit
+    }
+
+    .cbox.out {
+      min-height: 120px;
+      font: 13px/1.5 ui-monospace, monospace;
+      margin: 0 0 16px
+    }
+
+    .empty {
+      color: var(--mute);
+      padding: 20px;
+      border: 1.5px dashed var(--line);
+      border-radius: 14px;
+      text-align: center
+    }
+  </style>
+  <section id="resView" class="wrap" hidden>
+    <div class="res">
+      <h2>整理大家的選擇</h2>
+      <p class="sum">把朋友用 LINE 傳來的訊息全部複製，貼在下面。可以一次貼很多則，也可以直接貼匯出的聊天紀錄；同一個名字傳兩次，以最後一則為準。</p>
+      <label class="lab" for="paste">貼上 LINE 訊息</label>
+      <textarea id="paste" class="in cbox" placeholder="【伴手禮選擇】&#10;名字：…&#10;1. …"></textarea>
+      <p class="sum" id="resSum" style="margin-top:10px">還沒有貼上任何訊息。</p>
+      <div class="tools"><button type="button" class="btn pri" id="copy">複製成表格</button><button type="button" class="btn"
+          id="clear">清空</button></div>
+      <textarea id="copyBox" class="in cbox out" readonly hidden aria-label="結果文字，可手動複製"></textarea>
+      <h3>每款被選幾次</h3>
+      <ul class="tally" id="tally"></ul>
+      <h3>每個人的選擇</h3>
+      <ul class="people" id="people"></ul>
+    </div>
+  </section>
+
+  <style>
+    .fb {
+      position: fixed;
+      inset: 0;
+      z-index: 9;
+      background: rgb(20 10 5/.45);
+      display: grid;
+      place-items: end center;
+      padding: 12px
+    }
+
+    .fb .box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow: auto
+    }
+
+    .fb h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 900
+    }
+
+    .fb p {
+      margin: 0 0 12px;
+      color: var(--mute);
+      font-size: 15px
+    }
+
+    .fb pre {
+      white-space: pre-wrap;
+      background: var(--soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 14px;
+      user-select: all
+    }
+
+    .line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: #06c755;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%);
+      z-index: 10;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      width: max-content;
+      max-width: min(92vw, 420px);
+      text-align: center;
+      opacity: 0;
+      transition: opacity .2s;
+      pointer-events: none
+    }
+
+    .toast.on {
+      opacity: 1
+    }
+  </style>
+  <div class="fb" id="fb" hidden role="dialog" aria-modal="true" aria-labelledby="fbT">
+    <div class="box">
+      <h3 id="fbT">最後一步：傳給我</h3>
+      <p>按綠色按鈕用 LINE 傳，或按「複製文字」貼到簡訊傳給我。</p>
+      <pre id="fbText"></pre>
+      <div class="btns">
+        <a class="line" id="fbLine" href="https://line.me/R/share" target="_blank" rel="noopener">用 LINE 傳給我</a>
+        <button type="button" class="btn" id="fbCopy">複製文字</button>
+        <button type="button" class="btn" id="fbClose">返回修改</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    {
+      const ITEMS = [
+        { id: 'brulee_tokyo', brand: 'BRULEE MERIZE', name: '布蕾塔（原味）', desc: '表面炙燒成脆糖，裡面是香草卡士達和焦糖醬，東京車站的人氣王。', tag: '西點' },
+        { id: 'brulee_choco', brand: 'BRULEE MERIZE', name: '布蕾塔（巧克力）', desc: '同一家的巧克力版本，巧克力塔皮配巧克力內餡，表面一樣炙燒。', tag: '西點' },
+        { id: 'nyc', brand: 'NEWYORK PERFECT CHEESE', name: 'NY 起司奶油捲', desc: '酥脆的貓舌餅捲著起司奶油，東京排隊名店。', tag: '西點' },
+        { id: 'pista', brand: 'PISTA & TOKYO', name: '開心果甜點', desc: '東京車站的開心果甜點專賣店，開心果味很濃。', tag: '西點' },
+        { id: 'rosier', brand: 'TOKYO ROSIER SABLÉ', name: '玫瑰酥餅（藍莓）', desc: '紫色玫瑰造型的藍莓酥餅，口感酥鬆。', tag: '西點' },
+        { id: 'langue', brand: 'CHEESE GARDEN', name: '開心果起司貓舌餅', desc: '那須高原的起司甜點名店，薄脆貓舌餅，開心果口味。', tag: '西點' },
+        { id: 'zunda', brand: 'ずんだのクリーム大福', name: '毛豆奶油大福', desc: '仙台名物毛豆泥加上鮮奶油，包在軟 Q 的麻糬裡。', tag: '和菓子' },
+        { id: 'tsuki', brand: '東京銘菓 月物語', name: '月物語・栗', desc: '栗子口味的日式和菓子。', tag: '和菓子' },
+        { id: 'gyutan', brand: '味の牛たん 喜助 監修', name: '牛舌風味蝴蝶餅棒', desc: '仙台牛舌名店監修，鹹香酥脆，這批裡唯一的鹹點。', tag: '鹹點' }
+      ];
+      const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+      const MAX = 5, KEY = 'omiyage-pick-v1', PKEY = 'omiyage-paste-v1', HEAD = '【伴手禮選擇】';
+      const $ = s => document.querySelector(s);
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const grid = $('#grid'), nm = $('#nm'), note = $('#note'), send = $('#send'), slots = $('#slots'), paste = $('#paste');
+      let sel = [], rows = [];
+
+      grid.innerHTML = ITEMS.map(i => `<button type="button" class="card" data-id="${i.id}" aria-pressed="false">
 <img src="img/${i.id}.jpg" alt="${esc(i.name)}禮盒" width="720" height="720" loading="lazy">
 <span class="stamp" aria-hidden="true"><b></b><small>志願</small></span>
 <span class="tx"><span class="br">${esc(i.brand)}</span><span class="nm">${esc(i.name)}</span><span class="ds">${esc(i.desc)}</span><span class="tg">${esc(i.tag)}</span></span></button>`).join('');
 
-let tt;
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({name:nm.value,sel,note:note.value}))}catch(e){}}
+      let tt;
+      function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600) }
+      function save() { try { localStorage.setItem(KEY, JSON.stringify({ name: nm.value, sel, note: note.value })) } catch (e) { } }
 
-function render(){
-  for(const c of grid.children){const k=sel.indexOf(c.dataset.id);c.setAttribute('aria-pressed',k>=0);c.querySelector('.stamp b').textContent=k>=0?k+1:'';c.classList.toggle('off',k<0&&sel.length>=MAX)}
-  slots.innerHTML=Array.from({length:MAX},(_,k)=>{const id=sel[k];return id?`<button type="button" class="slot" data-k="${k}" aria-label="移除第 ${k+1} 志願：${esc(byId[id].name)}"><img src="img/${id}.jpg" alt=""><b>${k+1}</b></button>`:`<span class="slot"><b>${k+1}</b></span>`}).join('');
-  send.disabled=sel.length!==MAX;
-  send.textContent=sel.length===MAX?'送出選擇':`已選 ${sel.length}/5`;
-}
+      function render() {
+        for (const c of grid.children) { const k = sel.indexOf(c.dataset.id); c.setAttribute('aria-pressed', k >= 0); c.querySelector('.stamp b').textContent = k >= 0 ? k + 1 : ''; c.classList.toggle('off', k < 0 && sel.length >= MAX) }
+        slots.innerHTML = Array.from({ length: MAX }, (_, k) => { const id = sel[k]; return id ? `<button type="button" class="slot" data-k="${k}" aria-label="移除第 ${k + 1} 志願：${esc(byId[id].name)}"><img src="img/${id}.jpg" alt=""><b>${k + 1}</b></button>` : `<span class="slot"><b>${k + 1}</b></span>` }).join('');
+        send.disabled = sel.length !== MAX;
+        send.textContent = sel.length === MAX ? '送出選擇' : `已選 ${sel.length}/5`;
+      }
 
-grid.addEventListener('click',e=>{
-  const c=e.target.closest('.card');if(!c)return;
-  const id=c.dataset.id,k=sel.indexOf(id);
-  if(k>=0)sel.splice(k,1);
-  else if(sel.length>=MAX){toast('已經選滿 5 款了，先取消一款再換');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');return}
-  else sel.push(id);
-  render();save();
-  if(k<0&&sel.length===MAX)toast(nm.value.trim()?'選好了！按右下角送出':'選好了！記得填名字再送出');
-});
-slots.addEventListener('click',e=>{const s=e.target.closest('button.slot');if(!s)return;sel.splice(+s.dataset.k,1);render();save()});
-nm.addEventListener('input',()=>{nm.classList.remove('bad');$('#nmErr').hidden=true;save()});
-note.addEventListener('input',save);
+      grid.addEventListener('click', e => {
+        const c = e.target.closest('.card'); if (!c) return;
+        const id = c.dataset.id, k = sel.indexOf(id);
+        if (k >= 0) sel.splice(k, 1);
+        else if (sel.length >= MAX) { toast('已經選滿 5 款了，先取消一款再換'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); return }
+        else sel.push(id);
+        render(); save();
+        if (k < 0 && sel.length === MAX) toast(nm.value.trim() ? '選好了！按右下角送出' : '選好了！記得填名字再送出');
+      });
+      slots.addEventListener('click', e => { const s = e.target.closest('button.slot'); if (!s) return; sel.splice(+s.dataset.k, 1); render(); save() });
+      nm.addEventListener('input', () => { nm.classList.remove('bad'); $('#nmErr').hidden = true; save() });
+      note.addEventListener('input', save);
 
-function msgText(){const n=note.value.trim();return `${HEAD}\n名字：${nm.value.trim()}\n`+sel.map((id,k)=>`${k+1}. ${byId[id].name}`).join('\n')+(n?`\n備註：${n.replace(/\s*\n\s*/g,' ')}`:'')}
-function openFb(){const t=msgText();$('#fbText').textContent=t;$('#fbLine').href='https://line.me/R/share?text='+encodeURIComponent(t);$('#fb').hidden=false;$('#fbLine').focus()}
-$('#fbClose').addEventListener('click',()=>{$('#fb').hidden=true});
-$('#fb').addEventListener('click',e=>{if(e.target.id==='fb')$('#fb').hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#fb').hidden=true});
-$('#fbCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#fbText').textContent);toast('已複製，貼到 LINE 給我就好')}catch(e){toast('請長按上面的文字複製')}});
-$('#fbLine').addEventListener('click',()=>{setTimeout(()=>{$('#fb').hidden=true;showDone()},400)});
+      function msgText() { const n = note.value.trim(); return `${HEAD}\n名字：${nm.value.trim()}\n` + sel.map((id, k) => `${k + 1}. ${byId[id].name}`).join('\n') + (n ? `\n備註：${n.replace(/\s*\n\s*/g, ' ')}` : '') }
+      function openFb() { const t = msgText(); $('#fbText').textContent = t; $('#fbLine').href = 'https://line.me/R/share?text=' + encodeURIComponent(t); $('#fb').hidden = false; $('#fbLine').focus() }
+      $('#fbClose').addEventListener('click', () => { $('#fb').hidden = true });
+      $('#fb').addEventListener('click', e => { if (e.target.id === 'fb') $('#fb').hidden = true });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#fb').hidden = true });
+      $('#fbCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#fbText').textContent); toast('已複製，貼到 LINE 給我就好') } catch (e) { toast('請長按上面的文字複製') } });
+      $('#fbLine').addEventListener('click', () => { setTimeout(() => { $('#fb').hidden = true; showDone() }, 400) });
 
-function show(v){
-  $('#pickView').hidden=v!=='pick';$('#tray').hidden=v!=='pick';$('#doneView').hidden=v!=='done';$('#resView').hidden=v!=='res';
-  for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-selected',b.dataset.v===(v==='done'?'pick':v));
-  document.body.style.paddingBottom=v==='pick'?'':'0';
-}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)show(b.dataset.v)});
+      function show(v) {
+        $('#pickView').hidden = v !== 'pick'; $('#tray').hidden = v !== 'pick'; $('#doneView').hidden = v !== 'done'; $('#resView').hidden = v !== 'res';
+        for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-selected', b.dataset.v === (v === 'done' ? 'pick' : v));
+        document.body.style.paddingBottom = v === 'pick' ? '' : '0';
+      }
+      $('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) show(b.dataset.v) });
 
-function showDone(){
-  $('#doneList').innerHTML=sel.map((id,k)=>`<li><span class="k">${k+1}</span><img src="img/${id}.jpg" alt=""><span><b>${esc(byId[id].name)}</b><br><small>${esc(byId[id].brand)}</small></span></li>`).join('');
-  $('#doneSub').textContent=`${nm.value.trim()}，訊息送出後我就會收到，我會盡量照你的順序分配。`;
-  show('done');window.scrollTo({top:0,behavior:'smooth'});
-}
-$('#edit').addEventListener('click',()=>show('pick'));
-$('#resend').addEventListener('click',openFb);
+      function showDone() {
+        $('#doneList').innerHTML = sel.map((id, k) => `<li><span class="k">${k + 1}</span><img src="img/${id}.jpg" alt=""><span><b>${esc(byId[id].name)}</b><br><small>${esc(byId[id].brand)}</small></span></li>`).join('');
+        $('#doneSub').textContent = `${nm.value.trim()}，訊息送出後我就會收到，我會盡量照你的順序分配。`;
+        show('done'); window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      $('#edit').addEventListener('click', () => show('pick'));
+      $('#resend').addEventListener('click', openFb);
 
-send.addEventListener('click',()=>{
-  if(!nm.value.trim()){nm.classList.add('bad');$('#nmErr').hidden=false;nm.scrollIntoView({block:'center',behavior:'smooth'});nm.focus({preventScroll:true});return}
-  if(sel.length===MAX)openFb();
-});
+      send.addEventListener('click', () => {
+        if (!nm.value.trim()) { nm.classList.add('bad'); $('#nmErr').hidden = false; nm.scrollIntoView({ block: 'center', behavior: 'smooth' }); nm.focus({ preventScroll: true }); return }
+        if (sel.length === MAX) openFb();
+      });
 
-/* ---- owner: tally pasted LINE messages ---- */
-function parse(text){
-  const out=new Map();
-  for(const ch of String(text).split(HEAD).slice(1)){
-    const m=ch.match(/名字\s*[：:]\s*([^\n"]+)/);if(!m)continue;
-    const name=m[1].trim().slice(0,30);if(!name)continue;
-    const picks=[],re=/(?:^|\n)[^\S\n]*"?([1-5])\s*[.．、]\s*([^\n"]+)/g;let r;
-    while((r=re.exec(ch))&&picks.length<MAX){const t=r[2].trim();const it=ITEMS.find(i=>t.startsWith(i.name))||ITEMS.find(i=>t.includes(i.name));if(it&&!picks.includes(it.id))picks.push(it.id)}
-    const nt=ch.match(/備註\s*[：:]\s*([^\n"]+)/);
-    if(picks.length){out.delete(name);out.set(name,{name,picks,note:nt?nt[1].trim():''})}
-  }
-  return [...out.values()];
-}
-function renderRes(){
-  rows=parse(paste.value);const n=rows.length;
-  $('#resSum').textContent=n?`整理出 ${n} 位朋友的選擇。`:(paste.value.trim()?'找不到可以辨識的訊息，請確認有包含「'+HEAD+'」那一行。':'還沒有貼上任何訊息。');
-  const tal=ITEMS.map(i=>{let c=0,f=0,r=0;for(const x of rows){const k=x.picks.indexOf(i.id);if(k>=0){c++;r+=k+1;if(k===0)f++}}return{i,c,f,avg:c?r/c:0}}).sort((a,b)=>b.c-a.c||b.f-a.f||a.avg-b.avg);
-  const mx=Math.max(1,...tal.map(t=>t.c));
-  $('#tally').innerHTML=tal.map(t=>`<li><img src="img/${t.i.id}.jpg" alt=""><div class="tn"><b>${esc(t.i.name)}</b><span class="bar"><i style="width:${(t.c/mx*100).toFixed(1)}%"></i></span><small>${t.f} 人放第 1${t.c?`・平均第 ${t.avg.toFixed(1)} 志願`:''}</small></div><span class="num">${t.c} 人</span></li>`).join('');
-  $('#people').innerHTML=n?rows.map(x=>`<li><b>${esc(x.name)}</b><ol>${x.picks.map(p=>`<li>${esc(byId[p].name)}</li>`).join('')}</ol>${x.note?`<p class="nt">${esc(x.note)}</p>`:''}</li>`).join(''):'<li class="empty">貼上訊息後，這裡會列出每個人的選擇</li>';
-}
-let pt;
-paste.addEventListener('input',()=>{clearTimeout(pt);pt=setTimeout(()=>{renderRes();try{localStorage.setItem(PKEY,paste.value)}catch(e){}},250)});
-function tsv(){
-  const head=['名字','第1志願','第2志願','第3志願','第4志願','第5志願','備註'];
-  return [head,...rows.map(x=>[x.name,...[0,1,2,3,4].map(k=>x.picks[k]?byId[x.picks[k]].name:''),x.note])].map(r=>r.map(c=>String(c).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');
-}
-$('#copy').addEventListener('click',async()=>{if(!rows.length){toast('先貼上朋友的訊息');return}const t=tsv();try{await navigator.clipboard.writeText(t);toast('已複製，可以直接貼到 Excel 或 Google 試算表');$('#copyBox').hidden=true}catch(e){const b=$('#copyBox');b.value=t;b.hidden=false;b.focus();b.select();toast('請手動複製下面的文字')}});
-$('#clear').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='再按一次清空';setTimeout(()=>{delete b.dataset.arm;b.textContent='清空'},3000);return}delete b.dataset.arm;b.textContent='清空';paste.value='';try{localStorage.removeItem(PKEY)}catch(e){}renderRes()});
+      /* ---- owner: tally pasted LINE messages ---- */
+      function parse(text) {
+        const out = new Map();
+        for (const ch of String(text).split(HEAD).slice(1)) {
+          const m = ch.match(/名字\s*[：:]\s*([^\n"]+)/); if (!m) continue;
+          const name = m[1].trim().slice(0, 30); if (!name) continue;
+          const picks = [], re = /(?:^|\n)[^\S\n]*"?([1-5])\s*[.．、]\s*([^\n"]+)/g; let r;
+          while ((r = re.exec(ch)) && picks.length < MAX) { const t = r[2].trim(); const it = ITEMS.find(i => t.startsWith(i.name)) || ITEMS.find(i => t.includes(i.name)); if (it && !picks.includes(it.id)) picks.push(it.id) }
+          const nt = ch.match(/備註\s*[：:]\s*([^\n"]+)/);
+          if (picks.length) { out.delete(name); out.set(name, { name, picks, note: nt ? nt[1].trim() : '' }) }
+        }
+        return [...out.values()];
+      }
+      function renderRes() {
+        rows = parse(paste.value); const n = rows.length;
+        $('#resSum').textContent = n ? `整理出 ${n} 位朋友的選擇。` : (paste.value.trim() ? '找不到可以辨識的訊息，請確認有包含「' + HEAD + '」那一行。' : '還沒有貼上任何訊息。');
+        const tal = ITEMS.map(i => { let c = 0, f = 0, r = 0; for (const x of rows) { const k = x.picks.indexOf(i.id); if (k >= 0) { c++; r += k + 1; if (k === 0) f++ } } return { i, c, f, avg: c ? r / c : 0 } }).sort((a, b) => b.c - a.c || b.f - a.f || a.avg - b.avg);
+        const mx = Math.max(1, ...tal.map(t => t.c));
+        $('#tally').innerHTML = tal.map(t => `<li><img src="img/${t.i.id}.jpg" alt=""><div class="tn"><b>${esc(t.i.name)}</b><span class="bar"><i style="width:${(t.c / mx * 100).toFixed(1)}%"></i></span><small>${t.f} 人放第 1${t.c ? `・平均第 ${t.avg.toFixed(1)} 志願` : ''}</small></div><span class="num">${t.c} 人</span></li>`).join('');
+        $('#people').innerHTML = n ? rows.map(x => `<li><b>${esc(x.name)}</b><ol>${x.picks.map(p => `<li>${esc(byId[p].name)}</li>`).join('')}</ol>${x.note ? `<p class="nt">${esc(x.note)}</p>` : ''}</li>`).join('') : '<li class="empty">貼上訊息後，這裡會列出每個人的選擇</li>';
+      }
+      let pt;
+      paste.addEventListener('input', () => { clearTimeout(pt); pt = setTimeout(() => { renderRes(); try { localStorage.setItem(PKEY, paste.value) } catch (e) { } }, 250) });
+      function tsv() {
+        const head = ['名字', '第1志願', '第2志願', '第3志願', '第4志願', '第5志願', '備註'];
+        return [head, ...rows.map(x => [x.name, ...[0, 1, 2, 3, 4].map(k => x.picks[k] ? byId[x.picks[k]].name : ''), x.note])].map(r => r.map(c => String(c).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n');
+      }
+      $('#copy').addEventListener('click', async () => { if (!rows.length) { toast('先貼上朋友的訊息'); return } const t = tsv(); try { await navigator.clipboard.writeText(t); toast('已複製，可以直接貼到 Excel 或 Google 試算表'); $('#copyBox').hidden = true } catch (e) { const b = $('#copyBox'); b.value = t; b.hidden = false; b.focus(); b.select(); toast('請手動複製下面的文字') } });
+      $('#clear').addEventListener('click', e => { const b = e.currentTarget; if (!b.dataset.arm) { b.dataset.arm = '1'; b.textContent = '再按一次清空'; setTimeout(() => { delete b.dataset.arm; b.textContent = '清空' }, 3000); return } delete b.dataset.arm; b.textContent = '清空'; paste.value = ''; try { localStorage.removeItem(PKEY) } catch (e) { } renderRes() });
 
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){nm.value=s.name||'';note.value=s.note||'';sel=(s.sel||[]).filter(p=>byId[p]).slice(0,MAX)}}catch(e){}
-try{paste.value=localStorage.getItem(PKEY)||''}catch(e){}
-render();renderRes();
+      try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) { nm.value = s.name || ''; note.value = s.note || ''; sel = (s.sel || []).filter(p => byId[p]).slice(0, MAX) } } catch (e) { }
+      try { paste.value = localStorage.getItem(PKEY) || '' } catch (e) { }
+      render(); renderRes();
 
-function route(){if(location.hash==='#results'){$('#tabs').hidden=false;show('res')}}
-window.addEventListener('hashchange',route);route();
-}
-</script>
+      function route() { if (location.hash === '#results') { $('#tabs').hidden = false; show('res') } }
+      window.addEventListener('hashchange', route); route();
+    }
+  </script>
 </body>
+
 </html>
