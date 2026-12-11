@@ -10,26 +10,41 @@
   <meta property="og:description" content="從日本帶回的 9 款伴手禮，選你最想要的 5 款，用 LINE 傳給我。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="thumb.jpg">
+  <meta name="theme-color" content="#c8352b" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#7a2119" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=%E3%81%8A%E3%81%92%E3%81%AE%E3%81%BF%E3%82%84%E4%BA%AC%E4%BB%99%E4%BC%B4%E5%88%B8%E5%8E%9F%E5%8F%B0%E5%A1%A9%E5%BC%95%E5%BF%97%E6%89%8B%E6%8F%9B%E6%97%85%E6%9D%B1%E7%A6%AE%E8%AC%9D%E9%81%B8%E9%82%A3%E9%A0%88%E9%A1%98" rel="stylesheet">
   <style>
     /* VOICE: a warm note from a friend just back from a trip
-   IDEA: a Japanese stamp card — each pick gets a red hanko stamp numbered 1–5
-   PICTURE: the real gift boxes, photographed, laid out as a tappable shelf
-   COLOUR and TYPE: white ground, vermilion stamp red, warm ink; Noto Sans TC 900 / 400
-   LAYOUT: red title band, name field, box grid, fixed tray with five slots and Send */
+       IDEA: a Shinkansen trip 東京 → 那須塩原 → 仙台 + a station stamp card — each pick gets a red hanko numbered 1–5
+       PICTURE: real gift boxes grouped under station-name signs; a paper-cut skyline (Skytree, Tokyo Tower,
+                Tokyo Station ⇄ Sendai's lit zelkova trees, Date Masamune's crescent moon) with an E5-style train
+       COLOUR: vermilion stamp red (Tokyo), 杜の都 green (Sendai), ochre (Nasu), E5 green + pink accents, warm paper
+       TYPE: Noto Sans TC 900 / 400, Shippori Mincho for hanko & ticket stamps */
     :root {
       color-scheme: light dark;
-      --bg: light-dark(#fff, #16110f);
+      --bg: light-dark(#fbf7f1, #15110f);
       --card: light-dark(#fff, #211a17);
       --ink: light-dark(#221a16, #f3ebe4);
       --mute: light-dark(#6f625a, #b3a59b);
-      --line: light-dark(#eadfd6, #3a2f2a);
+      --line: light-dark(#eadfd4, #3a2f2a);
       --red: light-dark(#c8352b, #ec5d4f);
       --redbg: light-dark(#fbe9e6, #3a1d19);
       --band: light-dark(#c8352b, #7a2119);
-      --soft: light-dark(#faf5f1, #1d1714)
+      --soft: light-dark(#f6efe7, #1d1714);
+      --tokyo: light-dark(#c8352b, #ec5d4f);
+      --nasu: light-dark(#a06d14, #e0aa4c);
+      --sendai: light-dark(#2c7a4b, #62c08a);
+      --tokyo-b: #c8352b;
+      --nasu-b: #9c6a12;
+      --sendai-b: #2c7a4b;
+      --lamp: light-dark(#ffd76a, #ffcf5a);
+      --e5: light-dark(#0c8a5c, #22a673);
+      --pink: #ec6aa5;
+      --shadow: 0 1px 2px rgb(60 30 10/.05), 0 8px 22px rgb(60 30 10/.07);
+      --mincho: "Shippori Mincho B1", "Noto Serif TC", "Noto Serif JP", serif
     }
 
     :root[data-theme=light] {
@@ -57,7 +72,7 @@
     .wrap {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 0 max(4vw, 14px)
+      padding: 0 max(4vw, 16px)
     }
 
     button {
@@ -83,41 +98,128 @@
         transition: none !important
       }
     }
-  </style>
-</head>
 
-<body>
-
-  <style>
+    /* ───────── header: 東京 ⇄ 仙台 ───────── */
     .hd {
       background: var(--band);
       color: #fff;
       position: relative;
-      overflow: hidden
+      overflow: hidden;
+      isolation: isolate
+    }
+
+    .hd .wave {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      -webkit-mask-image: linear-gradient(105deg, transparent 30%, #000 80%);
+      mask-image: linear-gradient(105deg, transparent 30%, #000 80%)
+    }
+
+    .sgh-b {
+      fill: var(--band)
+    }
+
+    .sgh-l {
+      fill: none;
+      stroke: #fff;
+      stroke-opacity: .13;
+      stroke-width: 1.6
     }
 
     .hd .wrap {
-      padding-top: clamp(22px, 4vw, 44px);
-      padding-bottom: clamp(22px, 4vw, 40px);
+      padding-top: clamp(20px, 4vw, 40px);
+      padding-bottom: 6px;
       position: relative
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin: 0 0 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgb(0 0 0/.16);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      line-height: 1.4
+    }
+
+    .eyebrow .rt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .eyebrow i {
+      position: relative;
+      width: 38px;
+      height: 2px;
+      background: rgb(255 255 255/.75)
+    }
+
+    .eyebrow i::before,
+    .eyebrow i::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--band);
+      border: 2px solid #fff
+    }
+
+    .eyebrow i::before {
+      left: -2px
+    }
+
+    .eyebrow i::after {
+      right: -2px
+    }
+
+    .eyebrow em {
+      font-style: normal;
+      font-weight: 500;
+      opacity: .88;
+      letter-spacing: .04em
     }
 
     .hd h1 {
       font-weight: 900;
-      font-size: clamp(28px, 5.4vw, 44px);
-      line-height: 1.12;
-      margin: 0 0 12px;
+      font-size: clamp(29px, 5.4vw, 46px);
+      line-height: 1.15;
+      margin: 0 0 14px;
       text-wrap: balance;
       max-width: 15em;
-      position: relative
+      letter-spacing: .01em
+    }
+
+    .hd h1 .n5 {
+      display: inline-grid;
+      place-items: center;
+      width: 1.2em;
+      height: 1.2em;
+      margin: 0 .06em;
+      border: .07em solid #fff;
+      border-radius: 50%;
+      font-size: .9em;
+      line-height: 1;
+      transform: rotate(-10deg);
+      vertical-align: .02em;
+      box-shadow: inset 0 0 0 .05em var(--band), inset 0 0 0 .09em rgb(255 255 255/.7)
     }
 
     .hd p {
       margin: 0;
-      max-width: 38em;
+      max-width: 37em;
       font-size: 16px;
-      opacity: .95;
-      position: relative
+      opacity: .96
     }
 
     .hd p+p {
@@ -126,114 +228,261 @@
 
     .hd p b {
       font-weight: 700;
-      background: rgb(255 255 255/.18);
-      padding: 0 4px;
-      border-radius: 4px
+      background: rgb(255 255 255/.2);
+      padding: 0 5px;
+      border-radius: 5px
+    }
+
+    .hd p.ps {
+      margin-top: 16px;
+      display: inline-flex;
+      gap: 8px;
+      align-items: baseline;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgb(0 0 0/.14);
+      font-size: 15px
+    }
+
+    .hd p.ps span {
+      flex: none;
+      font-weight: 900;
+      letter-spacing: .06em;
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: rgb(255 255 255/.92);
+      color: var(--band)
+    }
+
+    /* decorations: hanko + Sendai Tanabata streamers */
+    .deco {
+      position: absolute;
+      top: 0;
+      right: max(4vw, 16px);
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      pointer-events: none
     }
 
     .hanko {
-      position: absolute;
-      right: max(4vw, 14px);
-      top: 18px;
-      width: 86px;
-      height: 86px;
-      border: 3px solid rgb(255 255 255/.55);
+      width: 90px;
+      height: 90px;
+      margin: 26px 18px 0 0;
+      border: 3px solid rgb(255 255 255/.6);
       border-radius: 50%;
       display: grid;
       place-items: center;
       transform: rotate(-14deg);
-      font-weight: 900;
-      font-size: 40px;
-      color: rgb(255 255 255/.55);
-      pointer-events: none
+      font-family: var(--mincho);
+      font-weight: 800;
+      font-size: 44px;
+      color: rgb(255 255 255/.62);
+      box-shadow: inset 0 0 0 4px var(--band), inset 0 0 0 5.5px rgb(255 255 255/.45)
+    }
+
+    .tana {
+      display: block;
+      height: auto;
+      overflow: visible
+    }
+
+    .tana.t1 {
+      width: 74px
+    }
+
+    .tana.t2 {
+      width: 56px;
+      margin-top: -34px
+    }
+
+    .tana .sway {
+      transform-origin: 50px 0;
+      animation: sway 5.5s ease-in-out infinite alternate
+    }
+
+    .tana.t2 .sway {
+      animation-duration: 4.6s;
+      animation-delay: -2s
+    }
+
+    @keyframes sway {
+      from {
+        transform: rotate(-2.4deg)
+      }
+
+      to {
+        transform: rotate(2.4deg)
+      }
     }
 
     @media(min-width:700px) {
       .hd h1 {
-        padding-right: 110px
+        padding-right: 120px
       }
     }
 
     @media(max-width:699px) {
-      .hanko {
+      .deco {
         display: none
       }
     }
 
-    #tabs {
+    @media(max-width:999px) {
+      .tana {
+        display: none
+      }
+    }
+
+    @media(min-width:1000px) {
+      .hd h1 {
+        padding-right: 0
+      }
+    }
+
+    /* skyline strip */
+    .sky {
       display: flex;
-      gap: 6px;
-      margin-bottom: 16px;
-      flex-wrap: wrap
+      justify-content: center;
+      margin-top: 10px;
+      pointer-events: none
     }
 
-    #tabs button {
-      min-height: 40px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 1.5px solid rgb(255 255 255/.6);
-      background: transparent;
-      color: #fff;
-      font-weight: 500;
-      cursor: pointer
-    }
-
-    #tabs button[aria-selected=true] {
-      background: #fff;
-      color: var(--band);
-      border-color: #fff
-    }
-
-    #tabs small {
+    .sky svg {
+      flex: none;
       display: block;
-      width: 100%;
-      font-size: 13px;
-      opacity: .85
+      width: clamp(760px, 100%, 1500px);
+      height: auto;
+      overflow: visible
     }
-  </style>
-  <header class="hd">
-    <div class="wrap">
-      <nav id="tabs" hidden role="tablist">
-        <button type="button" role="tab" data-v="pick" aria-selected="true">選零食頁</button>
-        <button type="button" role="tab" data-v="res" aria-selected="false">整理結果</button>
-        <small>你貼上的訊息只存在你自己的瀏覽器裡，朋友就算打開這頁也看不到。</small>
-      </nav>
-      <span class="hanko" aria-hidden="true">選</span>
-      <h1>選你最想要的 5 款伴手禮</h1>
-      <p>我從日本帶回多款伴手禮，為了避免上次的哥本哈根軟糖跟溫哥華餅乾事件🥲，這次不再一人一盒，而是每人都可以拿到多項！這樣可以分散拿到雷貨的風險。</p>
-      <p>每個人可以選 5 款。<b>點選的順序就是你的優先順序</b>，第 1 個是最想要的。選好後用 LINE 或是文字訊息傳給我就完成了。不一定人人都拿得到想要的。</p>
-      <p>另外，我自己也不知道盒內容物是什麼，但大部分都有試吃過，大家可以當盲盒來開。</p>
-      <p>ps: 仙台的土產不小心在東京就發完了😵‍💫 所以這裡基本上都是東京買的</p>
-    </div>
-  </header>
 
-  <style>
+    .sky .far {
+      fill: rgb(255 255 255/.10)
+    }
+
+    .sky .mid {
+      fill: rgb(255 255 255/.24)
+    }
+
+    .sky .trees {
+      fill: rgb(40 0 0/.22)
+    }
+
+    .sky .via {
+      fill: rgb(40 0 0/.3)
+    }
+
+    .sky .gd {
+      fill: var(--bg)
+    }
+
+    .sky .moon {
+      fill: #ffd76a
+    }
+
+    .sky .star {
+      fill: #fff;
+      opacity: .75
+    }
+
+    .sky .lt {
+      fill: var(--lamp);
+      animation: tw 2.8s ease-in-out infinite
+    }
+
+    @keyframes tw {
+      50% {
+        opacity: .3
+      }
+    }
+
+    .sky .train {
+      animation: run 3.6s cubic-bezier(.16, .7, .22, 1) .35s both
+    }
+
+    @keyframes run {
+      from {
+        transform: translateX(-760px)
+      }
+
+      to {
+        transform: translateX(0)
+      }
+    }
+
+    .sky .lbl {
+      fill: rgb(255 255 255/.8);
+      font: 700 9.5px/1 "Noto Sans TC", sans-serif;
+      letter-spacing: .18em
+    }
+
+    /* ───────── form bits ───────── */
     .sec {
       padding: 22px 0 8px
     }
 
     .lab {
-      display: block;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
       font-weight: 700;
-      margin-bottom: 6px
+      margin-bottom: 8px
+    }
+
+    .lab .jp {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mute);
+      letter-spacing: .12em
+    }
+
+    .panel {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px 18px 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(var(--tokyo) 0 50%, var(--sendai) 50%)
+    }
+
+    .panel.name {
+      max-width: 480px
     }
 
     .in {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       min-height: 48px;
       font: inherit;
       font-size: 16px;
       padding: 10px 14px;
       border-radius: 12px;
       border: 1.5px solid var(--line);
+      background: var(--soft);
+      color: var(--ink);
+      transition: border-color .15s, background .15s
+    }
+
+    .in:focus {
       background: var(--card);
-      color: var(--ink)
+      border-color: color-mix(in srgb, var(--red) 55%, var(--line))
     }
 
     textarea.in {
       max-width: none;
-      min-height: 80px;
+      min-height: 84px;
       resize: vertical
     }
 
@@ -253,217 +502,460 @@
       font-size: 14px;
       margin: 8px 0 0
     }
-  </style>
-  <main id="pickView">
-    <div class="wrap">
-      <section class="sec">
-        <label class="lab" for="nm">你的名字</label>
-        <input id="nm" class="in" maxlength="30" autocomplete="name" placeholder="讓我知道是誰選的">
-        <p id="nmErr" class="err" hidden>請先填名字</p>
-      </section>
 
-      <style>
-        .ghead {
-          display: flex;
-          justify-content: space-between;
-          align-items: baseline;
-          gap: 10px;
-          flex-wrap: wrap;
-          margin: 14px 0 12px
-        }
+    /* ───────── gift list grouped by station ───────── */
+    .ghead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 22px 0 16px
+    }
 
-        .ghead h2 {
-          font-size: 20px;
-          margin: 0;
-          font-weight: 900
-        }
+    .ghead h2 {
+      font-size: 22px;
+      margin: 0;
+      font-weight: 900
+    }
 
-        .ghead span {
-          color: var(--mute);
-          font-size: 14px
-        }
+    .ghead span {
+      color: var(--mute);
+      font-size: 14px
+    }
 
-        .grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 12px
-        }
+    .line {
+      display: grid;
+      gap: 34px 18px
+    }
 
-        @media(min-width:660px) {
-          .grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px
-          }
-        }
+    .stop {
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
 
-        .card {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          text-align: left;
-          background: var(--card);
-          border: 1.5px solid var(--line);
-          border-radius: 16px;
-          padding: 0;
-          overflow: hidden;
-          cursor: pointer;
-          transition: transform .15s, box-shadow .15s, border-color .15s, opacity .15s;
-          -webkit-tap-highlight-color: transparent
-        }
+    .stop-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
 
-        .card:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 8px 22px rgb(60 30 10/.10)
-        }
+    /* station-name sign */
+    .eki {
+      width: min(100%, 340px);
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow)
+    }
 
-        .card img {
-          width: 100%;
-          height: auto;
-          aspect-ratio: 1;
-          object-fit: cover;
-          display: block;
-          background: var(--soft)
-        }
+    .eki-main {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      padding: 8px 54px 6px
+    }
 
-        .card[aria-pressed=true] {
-          border-color: var(--red);
-          box-shadow: 0 0 0 2px var(--red)
-        }
+    .eki-no {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      translate: 0 -50%;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--c);
+      border-radius: 9px;
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1;
+      color: var(--ink)
+    }
 
-        .card.off {
-          opacity: .45
-        }
+    .eki h3 {
+      margin: 0;
+      display: grid;
+      justify-items: center;
+      line-height: 1.15
+    }
 
-        .tx {
-          display: flex;
-          flex-direction: column;
-          gap: 2px;
-          padding: 10px 12px 14px
-        }
+    .eki h3 small {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--mute);
+      letter-spacing: .32em;
+      padding-left: .32em
+    }
 
-        .br {
-          font-size: 13px;
-          color: var(--mute);
-          letter-spacing: .02em;
-          overflow-wrap: anywhere
-        }
+    .eki h3 b {
+      line-height: 40px;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: .34em;
+      padding-left: .34em
+    }
 
-        .nm {
-          font-weight: 700;
-          font-size: 17px;
-          line-height: 1.35
-        }
+    .eki h3 b.long {
+      font-size: 27px;
+      letter-spacing: .1em;
+      padding-left: .1em
+    }
 
-        .ds {
-          font-size: 14px;
-          color: var(--mute);
-          line-height: 1.5
-        }
+    .eki h3 span {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--mute)
+    }
 
-        .tg {
-          align-self: flex-start;
-          margin-top: 6px;
-          font-size: 13px;
-          padding: 1px 8px;
-          border-radius: 999px;
-          border: 1px solid var(--line);
-          color: var(--mute)
-        }
+    .eki-band {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--cb);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      padding: 4px 12px
+    }
 
-        .stamp {
-          position: absolute;
-          top: 10px;
-          right: 10px;
-          width: 58px;
-          height: 58px;
-          border-radius: 50%;
-          border: 3px solid var(--red);
-          color: var(--red);
-          background: color-mix(in srgb, var(--card) 86%, transparent);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          line-height: 1;
-          transform: rotate(-12deg) scale(.3);
-          opacity: 0;
-          transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), opacity .15s;
-          pointer-events: none
-        }
+    .eki-band span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
 
-        .stamp b {
-          font-size: 26px;
-          font-weight: 900
-        }
+    .eki-band .pv::before,
+    .eki-band .nx::after {
+      content: "";
+      border: 5px solid transparent
+    }
 
-        .stamp small {
-          font-size: 11px;
-          font-weight: 700;
-          margin-top: 2px
-        }
+    .eki-band .pv::before {
+      border-right: 7px solid #fff;
+      border-left: 0
+    }
 
-        .card[aria-pressed=true] .stamp {
-          opacity: 1;
-          transform: rotate(-12deg) scale(1)
-        }
+    .eki-band .nx::after {
+      border-left: 7px solid #fff;
+      border-right: 0
+    }
 
-        .shake {
-          animation: sh .35s
-        }
+    .eki-band .end {
+      opacity: .8;
+      font-weight: 500
+    }
 
-        @keyframes sh {
-          25% {
-            transform: translateX(-5px)
-          }
+    .stop-note {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mute);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
 
-          75% {
-            transform: translateX(5px)
-          }
-        }
+    .stop-note b {
+      color: var(--c);
+      font-weight: 900
+    }
 
-        @media(max-width:420px) {
-          .tx {
-            padding: 8px 10px 12px
-          }
+    .cards {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px
+    }
 
-          .nm {
-            font-size: 16px
-          }
+    .solo .cards {
+      grid-template-columns: minmax(0, 1fr)
+    }
 
-          .stamp {
-            width: 50px;
-            height: 50px
-          }
+    @media(min-width:660px) {
+      .line {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
 
-          .stamp b {
-            font-size: 22px
-          }
-        }
-      </style>
-      <div class="ghead">
-        <h2>9 款伴手禮</h2><span>再點一次可以取消</span>
-      </div>
-      <div id="grid" class="grid"></div>
+      .stop-tokyo {
+        grid-column: 1/-1
+      }
 
-      <section class="sec">
-        <label class="lab" for="note">想說的話（選填）</label>
-        <textarea id="note" class="in" maxlength="200" placeholder="例如：不吃牛"></textarea>
-        <p class="hint">之後想改，重新選一次再傳給我就好，我以最後一次為準。</p>
-      </section>
-    </div>
-  </main>
+      .stop-sendai {
+        grid-column: span 2
+      }
 
-  <style>
+      .cards {
+        gap: 18px
+      }
+
+      .stop-tokyo .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+    }
+
+    /* gift card = a ticket with a perforation */
+    .card {
+      --bd: var(--line);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      background: var(--card);
+      border: 1.5px solid var(--bd);
+      border-radius: 18px;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform .18s, box-shadow .18s, border-color .15s, opacity .15s;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 2px 4px rgb(60 30 10/.06), 0 14px 30px rgb(60 30 10/.12)
+    }
+
+    .card .ph {
+      display: block;
+      position: relative;
+      background: var(--soft)
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      transition: filter .2s
+    }
+
+    .card[aria-pressed=true] {
+      --bd: var(--red);
+      box-shadow: 0 0 0 2px var(--red), 0 10px 26px color-mix(in srgb, var(--red) 22%, transparent)
+    }
+
+    .card[aria-pressed=true] img {
+      filter: saturate(1.05) brightness(.96)
+    }
+
+    .card.off {
+      opacity: .45
+    }
+
+    .tx {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px 14px;
+      border-top: 2px dashed var(--line)
+    }
+
+    .tx::before,
+    .tx::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--bd)
+    }
+
+    .tx::before {
+      left: -11px
+    }
+
+    .tx::after {
+      right: -11px
+    }
+
+    .br {
+      font-size: 12.5px;
+      color: var(--mute);
+      letter-spacing: .03em;
+      overflow-wrap: anywhere
+    }
+
+    .nm {
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.35
+    }
+
+    .ds {
+      font-size: 14px;
+      color: var(--mute);
+      line-height: 1.55
+    }
+
+    .tg {
+      align-self: flex-start;
+      margin-top: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 1px 9px;
+      border-radius: 999px;
+      color: var(--c);
+      background: color-mix(in srgb, var(--c) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--c) 30%, transparent)
+    }
+
+    .ds {
+      margin-bottom: 10px
+    }
+
+    .stamp {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 3px solid var(--red);
+      color: var(--red);
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--card) 88%, transparent), inset 0 0 0 4.5px var(--red);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transform: rotate(-12deg) scale(1.8);
+      opacity: 0;
+      transition: transform .24s cubic-bezier(.3, 1.4, .5, 1), opacity .12s;
+      pointer-events: none
+    }
+
+    .stamp b {
+      font-size: 26px;
+      font-weight: 900
+    }
+
+    .stamp small {
+      font-family: var(--mincho);
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 2px;
+      letter-spacing: .1em
+    }
+
+    .card[aria-pressed=true] .stamp {
+      opacity: 1;
+      transform: rotate(-12deg) scale(1)
+    }
+
+    .shake {
+      animation: sh .35s
+    }
+
+    @keyframes sh {
+      25% {
+        transform: translateX(-5px)
+      }
+
+      75% {
+        transform: translateX(5px)
+      }
+    }
+
+    @media(max-width:659px) {
+
+      /* a station with a single gift: lay the ticket sideways */
+      .solo .card {
+        flex-direction: row
+      }
+
+      .solo .card .ph {
+        width: 42%;
+        flex: none
+      }
+
+      .solo .card img {
+        height: 100%
+      }
+
+      .solo .tx {
+        border-top: 0;
+        border-left: 2px dashed var(--line);
+        justify-content: center
+      }
+
+      .solo .tx::before,
+      .solo .tx::after {
+        left: -10px;
+        right: auto
+      }
+
+      .solo .tx::before {
+        top: -11px
+      }
+
+      .solo .tx::after {
+        top: auto;
+        bottom: -11px
+      }
+
+      .solo .tg {
+        margin-top: 6px
+      }
+
+      .solo .stamp {
+        right: auto;
+        left: calc(42% - 70px)
+      }
+    }
+
+    @media(max-width:420px) {
+      .tx {
+        padding: 10px 11px 12px
+      }
+
+      .nm {
+        font-size: 16px
+      }
+
+      .stamp {
+        width: 52px;
+        height: 52px
+      }
+
+      .stamp b {
+        font-size: 22px
+      }
+
+      .solo .stamp {
+        left: calc(42% - 60px)
+      }
+
+      .eki h3 b {
+        font-size: 29px
+      }
+    }
+
+    .after {
+      padding-top: 34px
+    }
+
+    /* ───────── stamp-card tray ───────── */
     .tray {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 5;
-      background: var(--card);
-      border-top: 1px solid var(--line);
-      box-shadow: 0 -6px 20px rgb(40 20 10/.08);
-      padding: 10px max(4vw, 12px) calc(10px + env(safe-area-inset-bottom))
+      background: linear-gradient(var(--pink), var(--pink)) 0 3px/100% 2px no-repeat, var(--card);
+      border-top: 3px solid var(--e5);
+      box-shadow: 0 -8px 26px rgb(40 20 10/.10);
+      padding: 12px max(4vw, 12px) calc(10px + env(safe-area-inset-bottom))
     }
 
     .tray .in2 {
@@ -475,71 +967,117 @@
       gap: 10px
     }
 
+    .tray-l {
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .tray-lab {
+      display: none;
+      line-height: 1.25
+    }
+
+    .tray-lab b {
+      display: block;
+      font-size: 15px;
+      font-weight: 900
+    }
+
+    .tray-lab small {
+      color: var(--mute);
+      font-size: 12px
+    }
+
+    @media(min-width:700px) {
+      .tray-lab {
+        display: block
+      }
+    }
+
     .slots {
       display: flex;
-      gap: 6px
+      gap: 8px
     }
 
     .slot {
       position: relative;
       width: 46px;
       height: 46px;
-      border-radius: 10px;
-      border: 1.5px dashed var(--line);
+      border-radius: 50%;
+      border: 1.5px dashed color-mix(in srgb, var(--mute) 55%, transparent);
       background: var(--soft);
       padding: 0;
-      overflow: hidden;
-      display: block
+      display: grid;
+      place-items: center
     }
 
     button.slot {
-      border: 2px solid var(--red);
-      cursor: pointer
+      border: 2.5px solid var(--red);
+      cursor: pointer;
+      animation: pop .28s cubic-bezier(.3, 1.6, .5, 1)
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(.6) rotate(-20deg)
+      }
     }
 
     .slot img {
       width: 100%;
       height: 100%;
+      border-radius: 50%;
       object-fit: cover;
       display: block
     }
 
     .slot b {
-      position: absolute;
-      left: 0;
-      top: 0;
-      min-width: 18px;
-      height: 18px;
-      border-radius: 0 0 8px 0;
-      font-size: 12px;
-      line-height: 18px;
-      text-align: center;
-      color: var(--mute)
+      font-size: 15px;
+      font-weight: 900;
+      color: color-mix(in srgb, var(--mute) 70%, transparent)
     }
 
     button.slot b {
+      position: absolute;
+      right: -5px;
+      bottom: -4px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
       background: var(--red);
-      color: #fff
+      color: #fff;
+      font-size: 11px;
+      line-height: 19px;
+      text-align: center;
+      box-shadow: 0 0 0 2px var(--card)
     }
 
     .send {
       flex: none;
       min-height: 48px;
-      min-width: 104px;
-      padding: 0 20px;
+      min-width: 108px;
+      padding: 0 22px;
       border-radius: 999px;
       border: 0;
       background: var(--red);
       color: #fff;
       font-weight: 700;
       font-size: 16px;
-      cursor: pointer
+      cursor: pointer;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--red) 35%, transparent);
+      transition: transform .15s, box-shadow .15s
+    }
+
+    .send:not(:disabled):hover {
+      transform: translateY(-1px)
     }
 
     .send:disabled {
       background: var(--line);
       color: var(--mute);
-      cursor: default
+      cursor: default;
+      box-shadow: none
     }
 
     @media(max-width:400px) {
@@ -549,7 +1087,7 @@
       }
 
       .slots {
-        gap: 5px
+        gap: 6px
       }
 
       .send {
@@ -557,22 +1095,15 @@
         padding: 0 14px
       }
     }
-  </style>
-  <div class="tray" id="tray">
-    <div class="in2">
-      <div class="slots" id="slots" aria-label="已選的伴手禮，點一下可移除"></div>
-      <button type="button" class="send" id="send" disabled>已選 0/5</button>
-    </div>
-  </div>
 
-  <style>
+    /* ───────── done view: 引換券 ticket ───────── */
     .done {
       padding: 34px 0 40px;
       max-width: 560px
     }
 
     .done h2 {
-      font-size: clamp(26px, 4.6vw, 36px);
+      font-size: clamp(28px, 4.6vw, 38px);
       font-weight: 900;
       margin: 0 0 6px;
       line-height: 1.15
@@ -583,28 +1114,67 @@
       margin: 0 0 18px
     }
 
+    .ticket {
+      margin: 0 0 22px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      -webkit-mask: radial-gradient(circle 11px at 0 58px, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 11px at 100% 58px, #0000 98%, #000) right/51% 100% no-repeat;
+      mask: radial-gradient(circle 11px at 0 58px, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 11px at 100% 58px, #0000 98%, #000) right/51% 100% no-repeat
+    }
+
+    .tk-hd {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 20px;
+      background: var(--band);
+      color: #fff
+    }
+
+    .tk-t {
+      font-family: var(--mincho);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: .14em
+    }
+
+    .tk-r {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      opacity: .9;
+      white-space: nowrap
+    }
+
     .olist {
       list-style: none;
-      margin: 0 0 22px;
-      padding: 0;
+      margin: 0;
+      padding: 8px 16px 12px;
       display: grid;
-      gap: 10px
+      border-top: 2px dashed var(--line);
+      background: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--e5) 4%, transparent) 7px 8px)
     }
 
     .olist li {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 8px;
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      background: var(--card)
+      padding: 9px 2px
+    }
+
+    .olist li+li {
+      border-top: 1px solid var(--line)
     }
 
     .olist img {
-      width: 56px;
-      height: 56px;
-      border-radius: 10px;
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
       object-fit: cover;
       flex: none
     }
@@ -620,6 +1190,10 @@
       display: grid;
       place-items: center;
       transform: rotate(-10deg)
+    }
+
+    .olist small {
+      color: var(--mute)
     }
 
     .btn {
@@ -643,19 +1217,8 @@
       gap: 8px;
       flex-wrap: wrap
     }
-  </style>
-  <section id="doneView" class="wrap" hidden>
-    <div class="done">
-      <h2>謝謝你！</h2>
-      <p id="doneSub">訊息送出後我就會收到，我會盡量分配。</p>
-      <ol class="olist" id="doneList"></ol>
-      <p>如果 LINE 沒有打開，或還沒選聊天室送出，按「再傳一次」就好。</p>
-      <div class="btns"><button type="button" class="btn pri" id="resend">再傳一次</button><button type="button" class="btn"
-          id="edit">修改選擇</button></div>
-    </div>
-  </section>
 
-  <style>
+    /* ───────── owner: results ───────── */
     .res {
       padding: 24px 0 40px
     }
@@ -692,7 +1255,8 @@
       gap: 12px;
       padding: 8px 10px;
       border-radius: 12px;
-      background: var(--soft)
+      background: var(--card);
+      border: 1px solid var(--line)
     }
 
     .tally img {
@@ -718,14 +1282,14 @@
     .bar {
       height: 8px;
       border-radius: 99px;
-      background: var(--line);
+      background: var(--soft);
       overflow: hidden
     }
 
     .bar i {
       display: block;
       height: 100%;
-      background: var(--red);
+      background: var(--c, var(--red));
       border-radius: 99px
     }
 
@@ -797,30 +1361,44 @@
       border-radius: 14px;
       text-align: center
     }
-  </style>
-  <section id="resView" class="wrap" hidden>
-    <div class="res">
-      <h2>整理大家的選擇</h2>
-      <p class="sum">把朋友用 LINE 傳來的訊息全部複製，貼在下面。可以一次貼很多則，也可以直接貼匯出的聊天紀錄；同一個名字傳兩次，以最後一則為準。</p>
-      <label class="lab" for="paste">貼上 LINE 訊息</label>
-      <textarea id="paste" class="in cbox" placeholder="【伴手禮選擇】&#10;名字：…&#10;1. …"></textarea>
-      <p class="sum" id="resSum" style="margin-top:10px">還沒有貼上任何訊息。</p>
-      <div class="tools"><button type="button" class="btn pri" id="copy">複製成表格</button><button type="button" class="btn"
-          id="clear">清空</button></div>
-      <textarea id="copyBox" class="in cbox out" readonly hidden aria-label="結果文字，可手動複製"></textarea>
-      <h3>每款被選幾次</h3>
-      <ul class="tally" id="tally"></ul>
-      <h3>每個人的選擇</h3>
-      <ul class="people" id="people"></ul>
-    </div>
-  </section>
 
-  <style>
+    #tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap
+    }
+
+    #tabs button {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgb(255 255 255/.6);
+      background: transparent;
+      color: #fff;
+      font-weight: 500;
+      cursor: pointer
+    }
+
+    #tabs button[aria-selected=true] {
+      background: #fff;
+      color: var(--band);
+      border-color: #fff
+    }
+
+    #tabs small {
+      display: block;
+      width: 100%;
+      font-size: 13px;
+      opacity: .85
+    }
+
+    /* ───────── send dialog + toast ───────── */
     .fb {
       position: fixed;
       inset: 0;
       z-index: 9;
-      background: rgb(20 10 5/.45);
+      background: rgb(20 10 5/.5);
       display: grid;
       place-items: end center;
       padding: 12px
@@ -830,10 +1408,19 @@
       width: 100%;
       max-width: 480px;
       background: var(--card);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 20px;
+      padding: 22px 20px 20px;
       max-height: 90vh;
-      overflow: auto
+      overflow: auto;
+      border-top: 6px solid var(--red);
+      animation: up .25s cubic-bezier(.2, .8, .3, 1)
+    }
+
+    @keyframes up {
+      from {
+        transform: translateY(24px);
+        opacity: 0
+      }
     }
 
     .fb h3 {
@@ -851,7 +1438,8 @@
     .fb pre {
       white-space: pre-wrap;
       background: var(--soft);
-      border-radius: 10px;
+      border: 1.5px dashed var(--line);
+      border-radius: 12px;
       padding: 10px 12px;
       font-family: inherit;
       font-size: 14px;
@@ -860,7 +1448,7 @@
       user-select: all
     }
 
-    .line {
+    .line-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -876,7 +1464,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 92px;
+      bottom: 96px;
       transform: translateX(-50%);
       z-index: 10;
       background: var(--ink);
@@ -895,14 +1483,493 @@
     .toast.on {
       opacity: 1
     }
+
+    /* ───────── trip photos: a quiet postscript under the picker ───────── */
+    .trip {
+      margin-top: 26px;
+      padding: 26px 0 6px;
+      border-top: 1.5px dashed var(--line)
+    }
+
+    .trip-hd {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 10px;
+      margin: 0 0 12px
+    }
+
+    .trip-hd h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700
+    }
+
+    .trip-hd h2 span {
+      font-family: var(--mincho);
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--red);
+      letter-spacing: .16em;
+      margin-right: 8px
+    }
+
+    .trip-hd p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--mute)
+    }
+
+    .album {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      gap: 6px
+    }
+
+    @media(min-width:660px) {
+      .album {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px
+      }
+    }
+
+    .album li.wide {
+      grid-column: span 2
+    }
+
+    .pic-b {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--soft);
+      cursor: zoom-in;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .wide .pic-b {
+      aspect-ratio: auto
+    }
+
+    .pic-b img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s, filter .3s;
+      filter: saturate(.92)
+    }
+
+    .pic-b:hover img {
+      transform: scale(1.05);
+      filter: none
+    }
+
+    .pic-b .pl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 7px 5px;
+      background: linear-gradient(transparent, rgb(0 0 0/.5));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-align: left;
+      line-height: 1.2;
+      pointer-events: none
+    }
+
+    @media(max-width:420px) {
+      .pic-b {
+        border-radius: 8px
+      }
+
+      .pic-b .pl {
+        font-size: 10px;
+        padding: 12px 5px 4px
+      }
+    }
+
+    /* lightbox */
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgb(12 8 6/.93);
+      display: grid;
+      place-items: center;
+      padding: 60px 12px 22px;
+      animation: fade .2s
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0
+      }
+    }
+
+    .lb figure {
+      margin: 0;
+      display: grid;
+      justify-items: center;
+      gap: 12px
+    }
+
+    .lb img {
+      display: block;
+      max-width: min(100%, 1100px);
+      max-height: calc(100vh - 150px);
+      max-height: calc(100dvh - 150px);
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 20px 60px rgb(0 0 0/.5)
+    }
+
+    .lb figcaption {
+      color: #fff;
+      font-size: 15px;
+      text-align: center
+    }
+
+    .lb figcaption small {
+      display: block;
+      color: rgb(255 255 255/.6);
+      font-size: 12.5px;
+      letter-spacing: .06em
+    }
+
+    .lb button {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 0;
+      background: rgb(255 255 255/.14);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center
+    }
+
+    .lb button:hover {
+      background: rgb(255 255 255/.26)
+    }
+
+    .lb-x {
+      top: 10px;
+      right: 10px
+    }
+
+    .lb-p,
+    .lb-n {
+      top: 50%;
+      translate: 0 -50%
+    }
+
+    .lb-p {
+      left: 10px
+    }
+
+    .lb-n {
+      right: 10px
+    }
+
+    @media(max-width:600px) {
+
+      .lb-p,
+      .lb-n {
+        top: auto;
+        bottom: 14px;
+        translate: none
+      }
+    }
+
+    /* ───────── footer ───────── */
+    .ft {
+      padding: 26px 0 30px;
+      text-align: center;
+      color: var(--mute);
+      font-size: 13px
+    }
+
+    .ft .rt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: .08em
+    }
+
+    .ft i {
+      width: 30px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--tokyo), var(--sendai))
+    }
+
+    .ft p {
+      margin: 4px 0 0;
+      letter-spacing: .06em
+    }
   </style>
+</head>
+
+<body>
+
+  <header class="hd">
+    <svg class="wave" aria-hidden="true">
+      <defs>
+        <pattern id="seigaiha" width="44" height="22" patternUnits="userSpaceOnUse">
+          <g id="sgh-rows"></g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#seigaiha)" />
+    </svg>
+
+    <div class="wrap">
+      <nav id="tabs" hidden role="tablist">
+        <button type="button" role="tab" data-v="pick" aria-selected="true">選零食頁</button>
+        <button type="button" role="tab" data-v="res" aria-selected="false">整理結果</button>
+        <small>你貼上的訊息只存在你自己的瀏覽器裡，朋友就算打開這頁也看不到。</small>
+      </nav>
+
+      <div class="deco" aria-hidden="true">
+        <span class="hanko">選</span>
+        <svg class="tana t2" viewBox="0 0 100 250">
+          <line x1="50" y1="-60" x2="50" y2="16" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" />
+          <g class="sway">
+            <g fill="none" stroke-width="11.5" stroke-linecap="round">
+              <path d="M20 50 C24 100 16 150 22 206" stroke="#9ccaff" />
+              <path d="M31 52 C35 110 27 150 33 184" stroke="#fff" />
+              <path d="M42 54 C46 100 38 160 44 214" stroke="#ffd84d" />
+              <path d="M53 55 C57 110 49 150 55 192" stroke="#ff9cc2" />
+              <path d="M64 54 C68 100 60 160 66 210" stroke="#8fdcb4" />
+              <path d="M75 52 C79 110 71 150 77 188" stroke="#fff" />
+            </g>
+            <circle cx="48" cy="38" r="23" fill="#ff9cc2" />
+            <circle cx="48" cy="38" r="18" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-dasharray="2.5 3.2" />
+            <circle cx="48" cy="38" r="10" fill="none" stroke="#ffd84d" stroke-width="5" stroke-dasharray="2.5 3" />
+          </g>
+        </svg>
+        <svg class="tana t1" viewBox="0 0 100 250">
+          <line x1="50" y1="-60" x2="50" y2="16" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" />
+          <g class="sway">
+            <g fill="none" stroke-width="11.5" stroke-linecap="round">
+              <path d="M16 50 C20 110 12 170 18 236" stroke="#ffd84d" />
+              <path d="M26 52 C30 120 22 170 28 214" stroke="#fff" />
+              <path d="M36 54 C40 110 32 180 38 246" stroke="#ff9cc2" />
+              <path d="M46 55 C50 120 42 170 48 226" stroke="#8fdcb4" />
+              <path d="M56 55 C60 110 52 180 58 240" stroke="#9ccaff" />
+              <path d="M66 54 C70 120 62 170 68 218" stroke="#fff" />
+              <path d="M76 52 C80 110 72 180 78 234" stroke="#c9a7ff" />
+              <path d="M86 50 C90 120 82 170 88 212" stroke="#ffbf75" />
+            </g>
+            <circle cx="52" cy="38" r="25" fill="#ffd34d" />
+            <circle cx="52" cy="38" r="20" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-dasharray="2.5 3.2" />
+            <circle cx="52" cy="38" r="11" fill="none" stroke="#ff8fb5" stroke-width="5" stroke-dasharray="2.5 3" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="eyebrow"><span class="rt">東京<i></i>仙台</span><em>旅のおみやげ · 2026</em></p>
+      <h1>選你最想要的 <span class="n5">5</span> 款伴手禮</h1>
+      <p>我從日本帶回多款伴手禮，為了避免上次的哥本哈根軟糖跟溫哥華餅乾事件🥲，這次不再一人一盒，而是每人都可以拿到多項！這樣可以分散拿到雷貨的風險。</p>
+      <p>每個人可以選 5 款。<b>點選的順序就是你的優先順序</b>，第 1 個是最想要的。選好後用 LINE 或是文字訊息傳給我就完成了。不一定人人都拿得到想要的。</p>
+      <p>另外，我自己也不知道盒內容物是什麼，但大部分都有試吃過，大家可以當盲盒來開。</p>
+      <p class="ps"><span>PS</span>仙台的土產不小心在東京就發完了😵‍💫 所以這裡基本上都是東京買的</p>
+    </div>
+
+    <!-- paper-cut skyline: Tokyo (left) ⇄ Nasu hills ⇄ Sendai (right) -->
+    <div class="sky" aria-hidden="true">
+      <svg viewBox="0 0 1200 150">
+        <defs>
+          <clipPath id="trainBody">
+            <path d="M74 124 H28 Q2 126 -9 135.5 Q-11 138 -7 138 H74Z" />
+            <rect x="77" y="124" width="72" height="14" rx="1.2" />
+            <path d="M152 124 H196 Q222 126 233 135.5 Q235 138 231 138 H152Z" />
+          </clipPath>
+        </defs>
+        <g class="far" id="skyFar">
+          <path d="M556 150 L610 110 L628 117 L668 86 L688 98 L706 93 L758 130 L784 150Z" />
+          <path d="M900 150 L960 112 L992 121 L1046 82 L1080 101 L1112 93 L1170 120 L1240 104 L1420 130 L1420 150Z" />
+        </g>
+        <g class="mid">
+          <!-- Tokyo Station (Marunouchi) -->
+          <rect x="252" y="124" width="136" height="26" />
+          <rect x="304" y="116" width="32" height="8" />
+          <polygon points="302,116 320,107 338,116" />
+          <path d="M254 124 V112 Q262 99 270 112 V124Z" />
+          <rect x="261.3" y="96" width="1.4" height="6" />
+          <path d="M370 124 V112 Q378 99 386 112 V124Z" />
+          <rect x="377.3" y="96" width="1.4" height="6" />
+          <!-- Tokyo Skytree -->
+          <polygon points="417,150 443,150 434,68 426,68" />
+          <rect x="421" y="57" width="18" height="11" rx="2" />
+          <polygon points="426,57 434,57 432.4,42 427.6,42" />
+          <rect x="424.5" y="37.5" width="11" height="5" rx="2" />
+          <rect x="428.6" y="6" width="2.8" height="32" />
+          <!-- Tokyo Tower -->
+          <path fill-rule="evenodd" d="M482 150 L505 84 L515 84 L538 150Z M495 150 Q510 116 525 150Z" />
+          <rect x="498" y="84" width="24" height="7" />
+          <polygon points="503.5,84 516.5,84 512.4,55 507.6,55" />
+          <rect x="505" y="50" width="10" height="5.5" />
+          <polygon points="509,50 511,50 510.4,24 509.6,24" />
+          <rect x="544" y="108" width="16" height="42" />
+          <rect x="562" y="118" width="12" height="32" />
+          <!-- Sendai: SS30, AER and friends -->
+          <rect x="652" y="106" width="20" height="44" />
+          <polygon points="684,150 684,62 698,54 712,62 712,150" />
+          <rect x="722" y="70" width="22" height="80" />
+          <rect x="732.3" y="55" width="1.4" height="15" />
+          <rect x="748" y="98" width="18" height="52" />
+        </g>
+        <!-- Date Masamune's crescent moon + stars -->
+        <path class="moon" d="M806 26 Q838 60 876 18 Q842 44 806 26Z" />
+        <circle class="star" cx="772" cy="20" r="1.4" />
+        <circle class="star" cx="902" cy="34" r="1.1" />
+        <circle class="star" cx="950" cy="14" r="1.5" />
+        <circle class="star" cx="1060" cy="30" r="1.1" />
+        <circle class="star" cx="300" cy="30" r="1.1" />
+        <circle class="star" cx="610" cy="22" r="1.3" />
+        <!-- 定禅寺通 zelkova trees, lit for the Pageant of Starlight (generated) -->
+        <g class="trees" id="skyTrees"></g>
+        <g id="skyLights"></g>
+        <!-- Shinkansen viaduct -->
+        <g class="via" id="skyVia">
+          <rect x="-1400" y="128.4" width="4000" height="2.6" />
+        </g>
+        <!-- E5-style Shinkansen, arriving from the Tokyo side -->
+        <g transform="translate(470 -10)">
+          <g class="train">
+            <g clip-path="url(#trainBody)">
+              <rect x="-20" y="118" width="260" height="22" fill="#fff" />
+              <rect x="-20" y="118" width="260" height="12.2" fill="#0c8a5c" />
+              <rect x="-20" y="130.2" width="260" height="1.6" fill="#ec6aa5" />
+              <rect x="-20" y="127" width="260" height="1.6" fill="#08402c" opacity=".55" />
+            </g>
+            <circle cx="230" cy="135" r="1.1" fill="#ffe9a8" />
+          </g>
+        </g>
+        <!-- ground (same colour as the page) -->
+        <g class="gd" id="skyNear">
+          <rect x="-1400" y="138" width="4000" height="60" />
+        </g>
+        <text class="lbl" x="318" y="102" text-anchor="middle">TOKYO</text>
+        <text class="lbl" x="698" y="46" text-anchor="middle">SENDAI</text>
+      </svg>
+    </div>
+  </header>
+
+  <main id="pickView">
+    <div class="wrap">
+      <section class="sec">
+        <div class="panel name">
+          <label class="lab" for="nm">你的名字 <span class="jp">お名前</span></label>
+          <input id="nm" class="in" maxlength="30" autocomplete="name" placeholder="讓我知道是誰選的">
+          <p id="nmErr" class="err" hidden>請先填名字</p>
+        </div>
+      </section>
+
+      <div class="ghead">
+        <h2>9 款伴手禮</h2><span>沿著新幹線往北選・再點一次可以取消</span>
+      </div>
+      <div id="grid" class="line"></div>
+
+      <section class="sec after">
+        <div class="panel">
+          <label class="lab" for="note">想說的話（選填）</label>
+          <textarea id="note" class="in" maxlength="200" placeholder="例如：不吃牛"></textarea>
+          <p class="hint">之後想改，重新選一次再傳給我就好，我以最後一次為準。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="tray" id="tray">
+    <div class="in2">
+      <div class="tray-l">
+        <span class="tray-lab"><b>我的志願</b><small>點一下可移除</small></span>
+        <div class="slots" id="slots" aria-label="已選的伴手禮，點一下可移除"></div>
+      </div>
+      <button type="button" class="send" id="send" disabled>已選 0/5</button>
+    </div>
+  </div>
+
+  <section id="doneView" class="wrap" hidden>
+    <div class="done">
+      <h2>謝謝你！</h2>
+      <p id="doneSub">訊息送出後我就會收到，我會盡量分配。</p>
+      <div class="ticket">
+        <div class="tk-hd"><span class="tk-t">伴手禮引換券</span><span class="tk-r">東京 ⇄ 仙台</span></div>
+        <ol class="olist" id="doneList"></ol>
+      </div>
+      <p>如果 LINE 沒有打開，或還沒選聊天室送出，按「再傳一次」就好。</p>
+      <div class="btns"><button type="button" class="btn pri" id="resend">再傳一次</button><button type="button" class="btn"
+          id="edit">修改選擇</button></div>
+    </div>
+  </section>
+
+  <section id="resView" class="wrap" hidden>
+    <div class="res">
+      <h2>整理大家的選擇</h2>
+      <p class="sum">把朋友用 LINE 傳來的訊息全部複製，貼在下面。可以一次貼很多則，也可以直接貼匯出的聊天紀錄；同一個名字傳兩次，以最後一則為準。</p>
+      <label class="lab" for="paste">貼上 LINE 訊息</label>
+      <textarea id="paste" class="in cbox" placeholder="【伴手禮選擇】&#10;名字：…&#10;1. …"></textarea>
+      <p class="sum" id="resSum" style="margin-top:10px">還沒有貼上任何訊息。</p>
+      <div class="tools"><button type="button" class="btn pri" id="copy">複製成表格</button><button type="button" class="btn"
+          id="clear">清空</button></div>
+      <textarea id="copyBox" class="in cbox out" readonly hidden aria-label="結果文字，可手動複製"></textarea>
+      <h3>每款被選幾次</h3>
+      <ul class="tally" id="tally"></ul>
+      <h3>每個人的選擇</h3>
+      <ul class="people" id="people"></ul>
+    </div>
+  </section>
+
+  <section class="trip" id="trip" aria-labelledby="tripT">
+    <div class="wrap">
+      <div class="trip-hd">
+        <h2 id="tripT"><span>旅の写真</span>順便看看旅途中的照片</h2>
+        <p>仙台、松島、日光到東京，點一下可以放大。</p>
+      </div>
+      <ul class="album" id="album"></ul>
+    </div>
+  </section>
+
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="旅行照片">
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button type="button" class="lb-x" id="lbX" aria-label="關閉">✕</button>
+    <button type="button" class="lb-p" id="lbP" aria-label="上一張">‹</button>
+    <button type="button" class="lb-n" id="lbN" aria-label="下一張">›</button>
+  </div>
+
+  <footer class="ft">
+    <span class="rt">東京<i></i>那須塩原<i></i>仙台</span>
+    <p>旅のおみやげ · 2026</p>
+  </footer>
+
   <div class="fb" id="fb" hidden role="dialog" aria-modal="true" aria-labelledby="fbT">
     <div class="box">
       <h3 id="fbT">最後一步：傳給我</h3>
       <p>按綠色按鈕用 LINE 傳，或按「複製文字」貼到簡訊傳給我。</p>
       <pre id="fbText"></pre>
       <div class="btns">
-        <a class="line" id="fbLine" href="https://line.me/R/share" target="_blank" rel="noopener">用 LINE 傳給我</a>
+        <a class="line-btn" id="fbLine" href="https://line.me/R/share" target="_blank" rel="noopener">用 LINE 傳給我</a>
         <button type="button" class="btn" id="fbCopy">複製文字</button>
         <button type="button" class="btn" id="fbClose">返回修改</button>
       </div>
@@ -911,17 +1978,63 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    /* ---- decorative: seigaiha waves + skyline details ---- */
     {
+      const NS = 'http://www.w3.org/2000/svg';
+      let s = 20261211; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+      const sv = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e };
+      const add = (g, tag, a) => g && g.appendChild(sv(tag, a));
+
+      // 青海波 (seigaiha): rows painted top→bottom so each wave hides the one behind it
+      const rows = document.getElementById('sgh-rows');
+      for (let j = -1; j <= 3; j++) for (let x = (j & 1 ? 22 : 0) - 44; x <= 88; x += 44) {
+        add(rows, 'circle', { class: 'sgh-b', cx: x, cy: j * 11, r: 21.5 });
+        for (const r of [19, 14, 9, 4]) add(rows, 'circle', { class: 'sgh-l', cx: x, cy: j * 11, r });
+      }
+
+      // far skyline blocks: Tokyo on the left, Sendai on the right
+      const far = document.getElementById('skyFar');
+      for (let x = -420; x < 600;) { const w = 14 + rnd() * 22 | 0, h = 28 + rnd() * 66 | 0; add(far, 'rect', { x, y: 150 - h, width: w, height: h }); x += w + (rnd() * 5 | 0) - 1 }
+      for (let x = 630; x < 900;) { const w = 12 + rnd() * 18 | 0, h = 22 + rnd() * 44 | 0; add(far, 'rect', { x, y: 150 - h, width: w, height: h }); x += w + (rnd() * 6 | 0) }
+
+      // viaduct piers
+      const via = document.getElementById('skyVia');
+      for (let x = -400; x < 1600; x += 44) add(via, 'rect', { x, y: 131, width: 2.2, height: 7 });
+
+      // near rooftops on the Tokyo side
+      const near = document.getElementById('skyNear');
+      for (let x = -420; x < 470;) { const w = 10 + rnd() * 16 | 0, h = 4 + rnd() * 9 | 0; add(near, 'rect', { x, y: 138 - h, width: w, height: h + 1 }); if (rnd() < .45) add(near, 'polygon', { points: `${x},${138 - h} ${x + w / 2},${138 - h - 5} ${x + w},${138 - h}` }); x += w + (rnd() * 8 | 0) }
+
+      // zelkova row with illumination
+      const trees = document.getElementById('skyTrees'), lights = document.getElementById('skyLights');
+      for (let x = 784; x < 1480; x += 44 + (rnd() * 6 | 0)) {
+        const k = .9 + rnd() * .2, top = 138 - 52 * k;
+        add(trees, 'rect', { x: x - 1.6, y: 118, width: 3.2, height: 20 });
+        add(trees, 'path', { d: `M${x - 4} 126 C${x - 25 * k} 121 ${x - 27 * k} ${top + 14} ${x - 13 * k} ${top + 6} C${x - 6} ${top} ${x + 6} ${top} ${x + 13 * k} ${top + 6} C${x + 27 * k} ${top + 14} ${x + 25 * k} 121 ${x + 4} 126Z` });
+        for (let i = 0; i < 16; i++) {
+          const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd());
+          const c = add(lights, 'circle', { class: 'lt', cx: (x + Math.cos(a) * r * 19 * k).toFixed(1), cy: (top + 22 + Math.sin(a) * r * 16 * k).toFixed(1), r: (0.8 + rnd() * .7).toFixed(2) });
+          c.style.animationDelay = (-rnd() * 2.8).toFixed(2) + 's';
+        }
+      }
+    }
+
+    {
+      const STOPS = [
+        { id: 'tokyo', no: '01', kanji: '東京', kana: 'とうきょう', roma: 'Tōkyō', prev: '', next: '那須塩原', note: '東京的人氣甜點和銘菓' },
+        { id: 'nasu', no: '02', kanji: '那須塩原', kana: 'なすしおばら', roma: 'Nasushiobara', prev: '東京', next: '仙台', note: '那須高原的起司甜點' },
+        { id: 'sendai', no: '03', kanji: '仙台', kana: 'せんだい', roma: 'Sendai', prev: '那須塩原', next: '', note: '仙台名物口味：毛豆、牛舌' }
+      ];
       const ITEMS = [
-        { id: 'brulee_tokyo', brand: 'BRULEE MERIZE', name: '布蕾塔（原味）', desc: '表面炙燒成脆糖，裡面是香草卡士達和焦糖醬，東京車站的人氣王。', tag: '西點' },
-        { id: 'brulee_choco', brand: 'BRULEE MERIZE', name: '布蕾塔（巧克力）', desc: '同一家的巧克力版本，巧克力塔皮配巧克力內餡，表面一樣炙燒。', tag: '西點' },
-        { id: 'nyc', brand: 'NEWYORK PERFECT CHEESE', name: 'NY 起司奶油捲', desc: '酥脆的貓舌餅捲著起司奶油，東京排隊名店。', tag: '西點' },
-        { id: 'pista', brand: 'PISTA & TOKYO', name: '開心果甜點', desc: '東京車站的開心果甜點專賣店，開心果味很濃。', tag: '西點' },
-        { id: 'rosier', brand: 'TOKYO ROSIER SABLÉ', name: '玫瑰酥餅（藍莓）', desc: '紫色玫瑰造型的藍莓酥餅，口感酥鬆。', tag: '西點' },
-        { id: 'langue', brand: 'CHEESE GARDEN', name: '開心果起司貓舌餅', desc: '那須高原的起司甜點名店，薄脆貓舌餅，開心果口味。', tag: '西點' },
-        { id: 'zunda', brand: 'ずんだのクリーム大福', name: '毛豆奶油大福', desc: '仙台名物毛豆泥加上鮮奶油，包在軟 Q 的麻糬裡。', tag: '和菓子' },
-        { id: 'tsuki', brand: '東京銘菓 月物語', name: '月物語・栗', desc: '栗子口味的日式和菓子。', tag: '和菓子' },
-        { id: 'gyutan', brand: '味の牛たん 喜助 監修', name: '牛舌風味蝴蝶餅棒', desc: '仙台牛舌名店監修，鹹香酥脆，這批裡唯一的鹹點。', tag: '鹹點' }
+        { id: 'brulee_tokyo', r: 'tokyo', brand: 'BRULEE MERIZE', name: '布蕾塔（原味）', desc: '表面炙燒成脆糖，裡面是香草卡士達和焦糖醬，東京車站的人氣王。', tag: '西點' },
+        { id: 'brulee_choco', r: 'tokyo', brand: 'BRULEE MERIZE', name: '布蕾塔（巧克力）', desc: '同一家的巧克力版本，巧克力塔皮配巧克力內餡，表面一樣炙燒。', tag: '西點' },
+        { id: 'nyc', r: 'tokyo', brand: 'NEWYORK PERFECT CHEESE', name: 'NY 起司奶油捲', desc: '酥脆的貓舌餅捲著起司奶油，東京排隊名店。', tag: '西點' },
+        { id: 'pista', r: 'tokyo', brand: 'PISTA & TOKYO', name: '開心果甜點', desc: '東京車站的開心果甜點專賣店，開心果味很濃。', tag: '西點' },
+        { id: 'rosier', r: 'tokyo', brand: 'TOKYO ROSIER SABLÉ', name: '玫瑰酥餅（藍莓）', desc: '紫色玫瑰造型的藍莓酥餅，口感酥鬆。', tag: '西點' },
+        { id: 'tsuki', r: 'tokyo', brand: '東京銘菓 月物語', name: '月物語・栗', desc: '栗子口味的日式和菓子。', tag: '和菓子' },
+        { id: 'langue', r: 'nasu', brand: 'CHEESE GARDEN', name: '開心果起司貓舌餅', desc: '那須高原的起司甜點名店，薄脆貓舌餅，開心果口味。', tag: '西點' },
+        { id: 'zunda', r: 'sendai', brand: 'ずんだのクリーム大福', name: '毛豆奶油大福', desc: '仙台名物毛豆泥加上鮮奶油，包在軟 Q 的麻糬裡。', tag: '和菓子' },
+        { id: 'gyutan', r: 'sendai', brand: '味の牛たん 喜助 監修', name: '牛舌風味蝴蝶餅棒', desc: '仙台牛舌名店監修，鹹香酥脆，這批裡唯一的鹹點。', tag: '鹹點' }
       ];
       const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
       const MAX = 5, KEY = 'omiyage-pick-v1', PKEY = 'omiyage-paste-v1', HEAD = '【伴手禮選擇】';
@@ -930,18 +2043,35 @@
       const grid = $('#grid'), nm = $('#nm'), note = $('#note'), send = $('#send'), slots = $('#slots'), paste = $('#paste');
       let sel = [], rows = [];
 
-      grid.innerHTML = ITEMS.map(i => `<button type="button" class="card" data-id="${i.id}" aria-pressed="false">
-<img src="img/${i.id}.jpg" alt="${esc(i.name)}禮盒" width="720" height="720" loading="lazy">
+      const cardHtml = i => `<button type="button" class="card" data-id="${i.id}" aria-pressed="false">
+<span class="ph"><img src="img/${i.id}.jpg" alt="${esc(i.name)}禮盒" width="720" height="720" loading="lazy"></span>
 <span class="stamp" aria-hidden="true"><b></b><small>志願</small></span>
-<span class="tx"><span class="br">${esc(i.brand)}</span><span class="nm">${esc(i.name)}</span><span class="ds">${esc(i.desc)}</span><span class="tg">${esc(i.tag)}</span></span></button>`).join('');
+<span class="tx"><span class="br">${esc(i.brand)}</span><span class="nm">${esc(i.name)}</span><span class="ds">${esc(i.desc)}</span><span class="tg">${esc(i.tag)}</span></span></button>`;
+
+      grid.innerHTML = STOPS.map(st => {
+        const its = ITEMS.filter(i => i.r === st.id);
+        return `<section class="stop stop-${st.id}${its.length === 1 ? ' solo' : ''}" style="--c:var(--${st.id});--cb:var(--${st.id}-b)" aria-labelledby="st-${st.id}">
+<div class="stop-head"><div class="eki"><div class="eki-main"><span class="eki-no" aria-hidden="true">${st.no}</span>
+<h3 id="st-${st.id}"><small aria-hidden="true">${st.kana}</small><b${st.kanji.length > 2 ? ' class="long"' : ''}>${st.kanji}</b><span>${st.roma}</span></h3></div>
+<div class="eki-band" aria-hidden="true">${st.prev ? `<span class="pv">${st.prev}</span>` : '<span class="end">起點</span>'}${st.next ? `<span class="nx">${st.next}</span>` : '<span class="end">終點</span>'}</div></div>
+<p class="stop-note"><b>${its.length} 款</b>・${st.note}</p></div>
+<div class="cards">${its.map(cardHtml).join('')}</div></section>`;
+      }).join('');
+      const cards = [...grid.querySelectorAll('.card')];
 
       let tt;
       function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600) }
       function save() { try { localStorage.setItem(KEY, JSON.stringify({ name: nm.value, sel, note: note.value })) } catch (e) { } }
 
+      let shown = null;
       function render() {
-        for (const c of grid.children) { const k = sel.indexOf(c.dataset.id); c.setAttribute('aria-pressed', k >= 0); c.querySelector('.stamp b').textContent = k >= 0 ? k + 1 : ''; c.classList.toggle('off', k < 0 && sel.length >= MAX) }
-        slots.innerHTML = Array.from({ length: MAX }, (_, k) => { const id = sel[k]; return id ? `<button type="button" class="slot" data-k="${k}" aria-label="移除第 ${k + 1} 志願：${esc(byId[id].name)}"><img src="img/${id}.jpg" alt=""><b>${k + 1}</b></button>` : `<span class="slot"><b>${k + 1}</b></span>` }).join('');
+        for (const c of cards) { const k = sel.indexOf(c.dataset.id); c.setAttribute('aria-pressed', k >= 0); c.querySelector('.stamp b').textContent = k >= 0 ? k + 1 : ''; c.classList.toggle('off', k < 0 && sel.length >= MAX) }
+        const key = sel.join();
+        if (key !== shown) {
+          const old = (shown || '').split(',');
+          slots.innerHTML = Array.from({ length: MAX }, (_, k) => { const id = sel[k]; return id ? `<button type="button" class="slot" data-k="${k}" aria-label="移除第 ${k + 1} 志願：${esc(byId[id].name)}"${old[k] === id ? ' style="animation:none"' : ''}><img src="img/${id}.jpg" alt=""><b>${k + 1}</b></button>` : `<span class="slot"><b>${k + 1}</b></span>` }).join('');
+          shown = key;
+        }
         send.disabled = sel.length !== MAX;
         send.textContent = sel.length === MAX ? '送出選擇' : `已選 ${sel.length}/5`;
       }
@@ -963,12 +2093,12 @@
       function openFb() { const t = msgText(); $('#fbText').textContent = t; $('#fbLine').href = 'https://line.me/R/share?text=' + encodeURIComponent(t); $('#fb').hidden = false; $('#fbLine').focus() }
       $('#fbClose').addEventListener('click', () => { $('#fb').hidden = true });
       $('#fb').addEventListener('click', e => { if (e.target.id === 'fb') $('#fb').hidden = true });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#fb').hidden = true });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#fb').hidden = true; closeLb() } });
       $('#fbCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#fbText').textContent); toast('已複製，貼到 LINE 給我就好') } catch (e) { toast('請長按上面的文字複製') } });
       $('#fbLine').addEventListener('click', () => { setTimeout(() => { $('#fb').hidden = true; showDone() }, 400) });
 
       function show(v) {
-        $('#pickView').hidden = v !== 'pick'; $('#tray').hidden = v !== 'pick'; $('#doneView').hidden = v !== 'done'; $('#resView').hidden = v !== 'res';
+        $('#pickView').hidden = v !== 'pick'; $('#tray').hidden = v !== 'pick'; $('#trip').hidden = v === 'res'; $('#doneView').hidden = v !== 'done'; $('#resView').hidden = v !== 'res';
         for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-selected', b.dataset.v === (v === 'done' ? 'pick' : v));
         document.body.style.paddingBottom = v === 'pick' ? '' : '0';
       }
@@ -1005,7 +2135,7 @@
         $('#resSum').textContent = n ? `整理出 ${n} 位朋友的選擇。` : (paste.value.trim() ? '找不到可以辨識的訊息，請確認有包含「' + HEAD + '」那一行。' : '還沒有貼上任何訊息。');
         const tal = ITEMS.map(i => { let c = 0, f = 0, r = 0; for (const x of rows) { const k = x.picks.indexOf(i.id); if (k >= 0) { c++; r += k + 1; if (k === 0) f++ } } return { i, c, f, avg: c ? r / c : 0 } }).sort((a, b) => b.c - a.c || b.f - a.f || a.avg - b.avg);
         const mx = Math.max(1, ...tal.map(t => t.c));
-        $('#tally').innerHTML = tal.map(t => `<li><img src="img/${t.i.id}.jpg" alt=""><div class="tn"><b>${esc(t.i.name)}</b><span class="bar"><i style="width:${(t.c / mx * 100).toFixed(1)}%"></i></span><small>${t.f} 人放第 1${t.c ? `・平均第 ${t.avg.toFixed(1)} 志願` : ''}</small></div><span class="num">${t.c} 人</span></li>`).join('');
+        $('#tally').innerHTML = tal.map(t => `<li style="--c:var(--${t.i.r})"><img src="img/${t.i.id}.jpg" alt=""><div class="tn"><b>${esc(t.i.name)}</b><span class="bar"><i style="width:${(t.c / mx * 100).toFixed(1)}%"></i></span><small>${t.f} 人放第 1${t.c ? `・平均第 ${t.avg.toFixed(1)} 志願` : ''}</small></div><span class="num">${t.c} 人</span></li>`).join('');
         $('#people').innerHTML = n ? rows.map(x => `<li><b>${esc(x.name)}</b><ol>${x.picks.map(p => `<li>${esc(byId[p].name)}</li>`).join('')}</ol>${x.note ? `<p class="nt">${esc(x.note)}</p>` : ''}</li>`).join('') : '<li class="empty">貼上訊息後，這裡會列出每個人的選擇</li>';
       }
       let pt;
@@ -1020,6 +2150,42 @@
       try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) { nm.value = s.name || ''; note.value = s.note || ''; sel = (s.sel || []).filter(p => byId[p]).slice(0, MAX) } } catch (e) { }
       try { paste.value = localStorage.getItem(PKEY) || '' } catch (e) { }
       render(); renderRes();
+
+      /* ---- trip photos ---- */
+      const PICS = [
+        { f: 'shiogama', pl: '鹽竈', cap: '鹽竈神社的御朱印' },
+        { f: 'niojima', pl: '松島', cap: '松島灣的仁王島' },
+        { f: 'matsushima-trail', pl: '松島', cap: '松島的紅葉小徑' },
+        { f: 'matsushima-bridge', pl: '松島', cap: '松島的朱紅色小橋' },
+        { f: 'zuihoden', pl: '仙台', cap: '瑞鳳殿（伊達政宗的靈廟）的楓紅' },
+        { f: 'rinnoji', pl: '仙台', cap: '輪王寺的三重塔' },
+        { f: 'nikko', pl: '日光', cap: '日光東照宮的陽明門' },
+        { f: 'gotokuji', pl: '東京', cap: '豪德寺滿滿的招財貓' },
+        { f: 'reflection', pl: '東京', cap: '井之頭公園的落羽松倒影', wide: 1 },
+        { f: 'ginkgo', pl: '東京', cap: '皇居旁的銀杏大道' },
+        { f: 'penguins', pl: '東京', cap: '水族館的企鵝' }
+      ];
+      let pi = 0;
+      $('#album').innerHTML = PICS.map((p, i) => `<li${p.wide ? ' class="wide"' : ''}><button type="button" class="pic-b" data-i="${i}" aria-label="放大：${esc(p.cap)}">
+<img src="photos/${p.f}-t.webp" alt="${esc(p.cap)}" loading="lazy" decoding="async"><span class="pl" aria-hidden="true">${esc(p.pl)}</span></button></li>`).join('');
+
+      const lb = $('#lb'), lbImg = $('#lbImg');
+      function showPic(i) {
+        pi = (i + PICS.length) % PICS.length; const p = PICS[pi];
+        lbImg.src = `photos/${p.f}-t.webp`; lbImg.alt = p.cap;
+        const big = new Image(); big.onload = () => { if (PICS[pi] === p) lbImg.src = big.src }; big.src = `photos/${p.f}-l.webp`;
+        $('#lbCap').innerHTML = `${esc(p.cap)}<small>${esc(p.pl)} · ${pi + 1} / ${PICS.length}</small>`;
+      }
+      function closeLb() { if (lb.hidden) return; lb.hidden = true; document.documentElement.style.overflow = ''; const b = document.querySelector(`.pic-b[data-i="${pi}"]`); if (b) b.focus({ preventScroll: true }) }
+      $('#album').addEventListener('click', e => { const b = e.target.closest('.pic-b'); if (!b) return; showPic(+b.dataset.i); lb.hidden = false; document.documentElement.style.overflow = 'hidden'; $('#lbX').focus() });
+      $('#lbX').addEventListener('click', closeLb);
+      $('#lbP').addEventListener('click', () => showPic(pi - 1));
+      $('#lbN').addEventListener('click', () => showPic(pi + 1));
+      lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') closeLb() });
+      document.addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'ArrowLeft') showPic(pi - 1); if (e.key === 'ArrowRight') showPic(pi + 1) });
+      let tx0 = null;
+      lb.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX }, { passive: true });
+      lb.addEventListener('touchend', e => { if (tx0 === null) return; const dx = e.changedTouches[0].clientX - tx0; tx0 = null; if (Math.abs(dx) > 50) showPic(pi + (dx < 0 ? 1 : -1)) });
 
       function route() { if (location.hash === '#results') { $('#tabs').hidden = false; show('res') } }
       window.addEventListener('hashchange', route); route();
